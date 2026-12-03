@@ -1,0 +1,320 @@
+{
+  "desktop": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "our family",
+        "ceremony",
+        "schedule",
+        "questions"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "A beautiful beginning to our forever",
+        "A celebration in the heart of Rome",
+        "Our Wedding Day",
+        "Questions",
+        "Will you be joining us?",
+        "Charlotte",
+        "&",
+        "Oliver"
+      ],
+      "ceremonyCard": [
+        "Ceremony",
+        "Villa Aurelia",
+        "Join us as we exchange our vows surrounded by timeless architecture, peaceful gardens, and the warm Roman sun.",
+        "4.00 pm",
+        "Largo di Porta San Pancrazio, Rome, Italy",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception",
+        "The Garden Terrace",
+        "Following the ceremony, we invite you to enjoy dinner, music, heartfelt toasts, and an evening of celebration beneath the lights.",
+        "5.30 pm",
+        "Villa Aurelia, Rome, Italy",
+        "View on Map"
+      ],
+      "schedule": [
+        "3:30 PMGuest ArrivalArrive, enjoy a welcome drink, and take your seat before the ceremony begins.",
+        "4:00 PMCeremonyJoin us as we exchange our vows and begin our next chapter together."
+      ],
+      "faq": [
+        "When should I RSVP?Please confirm your attendance by 15 June 2027. If we have not received your response by this date, we may be unable to reserve your place.",
+        "Can I bring a plus one?Your invitation will indicate whether a plus one has been reserved for you. Please include their name when completing the RSVP form."
+      ],
+      "footer": {
+        "names": [
+          "Charlotte",
+          "&",
+          "Oliver"
+        ],
+        "address": "Largo di Porta San Pancrazio, Rome, Italy.",
+        "date": "27 august, 2027"
+      },
+      "maps": [
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "A beautiful beginning to our forever letters=31 unrevealed=0",
+        "A celebration in the heart of Rome letters=28 unrevealed=0",
+        "Our Wedding Day letters=13 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "Charlotte letters=9 unrevealed=4",
+        "Oliver letters=6 unrevealed=6"
+      ],
+      "overflowX": 0,
+      "docH": 7948
+    }
+  },
+  "tablet": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "our family",
+        "ceremony",
+        "schedule",
+        "questions"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "A beautiful beginning to our forever",
+        "A celebration in the heart of Rome",
+        "Our Wedding Day",
+        "Questions",
+        "Will you be joining us?",
+        "Charlotte",
+        "&",
+        "Oliver"
+      ],
+      "ceremonyCard": [
+        "Ceremony",
+        "Villa Aurelia",
+        "Join us as we exchange our vows surrounded by timeless architecture, peaceful gardens, and the warm Roman sun.",
+        "4.00 pm",
+        "Largo di Porta San Pancrazio, Rome, Italy",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception",
+        "The Garden Terrace",
+        "Following the ceremony, we invite you to enjoy dinner, music, heartfelt toasts, and an evening of celebration beneath the lights.",
+        "5.30 pm",
+        "Villa Aurelia, Rome, Italy",
+        "View on Map"
+      ],
+      "schedule": [
+        "3:30 PMGuest ArrivalArrive, enjoy a welcome drink, and take your seat before the ceremony begins.",
+        "4:00 PMCeremonyJoin us as we exchange our vows and begin our next chapter together."
+      ],
+      "faq": [
+        "When should I RSVP?Please confirm your attendance by 15 June 2027. If we have not received your response by this date, we may be unable to reserve your place.",
+        "Can I bring a plus one?Your invitation will indicate whether a plus one has been reserved for you. Please include their name when completing the RSVP form."
+      ],
+      "footer": {
+        "names": [
+          "Charlotte",
+          "&",
+          "Oliver"
+        ],
+        "address": "Largo di Porta San Pancrazio, Rome, Italy.",
+        "date": "27 august, 2027"
+      },
+      "maps": [
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "A beautiful beginning to our forever letters=31 unrevealed=0",
+        "A celebration in the heart of Rome letters=28 unrevealed=0",
+        "Our Wedding Day letters=13 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "Charlotte letters=9 unrevealed=0",
+        "Oliver letters=6 unrevealed=0"
+      ],
+      "overflowX": 0,
+      "docH": 8096
+    }
+  },
+  "mobile": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "rsvp"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "A beautiful beginning to our forever",
+        "A celebration in the heart of Rome",
+        "Our Wedding Day",
+        "Questions",
+        "Will you be joining us?",
+        "Charlotte",
+        "&",
+        "Oliver"
+      ],
+      "ceremonyCard": [
+        "Ceremony",
+        "Villa Aurelia",
+        "Join us as we exchange our vows surrounded by timeless architecture, peaceful gardens, and the warm Roman sun.",
+        "4.00 pm",
+        "Largo di Porta San Pancrazio, Rome, Italy",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception",
+        "The Garden Terrace",
+        "Following the ceremony, we invite you to enjoy dinner, music, heartfelt toasts, and an evening of celebration beneath the lights.",
+        "5.30 pm",
+        "Villa Aurelia, Rome, Italy",
+        "View on Map"
+      ],
+      "schedule": [
+        "3:30 PMGuest ArrivalArrive, enjoy a welcome drink, and take your seat before the ceremony begins.",
+        "4:00 PMCeremonyJoin us as we exchange our vows and begin our next chapter together."
+      ],
+      "faq": [
+        "When should I RSVP?Please confirm your attendance by 15 June 2027. If we have not received your response by this date, we may be unable to reserve your place.",
+        "Can I bring a plus one?Your invitation will indicate whether a plus one has been reserved for you. Please include their name when completing the RSVP form."
+      ],
+      "footer": {
+        "names": [
+          "Charlotte",
+          "&",
+          "Oliver"
+        ],
+        "address": "Largo di Porta San Pancrazio, Rome, Italy.",
+        "date": "27 august, 2027"
+      },
+      "maps": [
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": "https://www.google.com/maps",
+          "target": "_blank",
+          "rel": "",
+          "reactHref": "https://www.google.com/maps",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "A beautiful beginning to our forever letters=31 unrevealed=0",
+        "A celebration in the heart of Rome letters=28 unrevealed=0",
+        "Our Wedding Day letters=13 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "Charlotte letters=9 unrevealed=0",
+        "Oliver letters=6 unrevealed=6"
+      ],
+      "overflowX": 0,
+      "docH": 7663
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "desktop": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "our family",
+        "ceremony",
+        "schedule",
+        "questions",
+        "RSVP"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "Surrounded by love and blessings",
+        "A celebration of faith in Pala",
+        "George’s Baptism Day",
+        "Questions",
+        "Will you be joining us?",
+        "George"
+      ],
+      "ceremonyCard": [
+        "Holy Baptism",
+        "St. Thomas Church",
+        "Join us as George receives the Sacrament of Holy Baptism, welcomed into the family of faith.",
+        "11:30 AM",
+        "Arunapuram, Pala",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception & Lunch",
+        "Elite Hall",
+        "Following the baptism, please join us for lunch as we celebrate this blessed day together.",
+        "12:45 PM",
+        "Sunstar Convention Centre, Arunapuram, Pala",
+        "View on Map"
+      ],
+      "schedule": [
+        "11:30 AMHoly BaptismThe Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "12:45 PMReception & LunchLunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "faq": [
+        "What time does the baptism begin?The Holy Baptism begins at 11:30 AM at St. Thomas Church, Arunapuram, Pala.",
+        "Where is the reception?The Reception & Lunch begins at 12:45 PM at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "footer": {
+        "names": [
+          "George"
+        ],
+        "address": "St. Thomas Church, Arunapuram, Pala.",
+        "date": "3 january, 2027"
+      },
+      "maps": [
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "Surrounded by love and blessings letters=28 unrevealed=0",
+        "A celebration of faith in Pala letters=25 unrevealed=0",
+        "George’s Baptism Day letters=18 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "George letters=6 unrevealed=4"
+      ],
+      "overflowX": 0,
+      "docH": 7856
+    }
+  },
+  "tablet": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "our family",
+        "ceremony",
+        "schedule",
+        "questions",
+        "RSVP"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "Surrounded by love and blessings",
+        "A celebration of faith in Pala",
+        "George’s Baptism Day",
+        "Questions",
+        "Will you be joining us?",
+        "George"
+      ],
+      "ceremonyCard": [
+        "Holy Baptism",
+        "St. Thomas Church",
+        "Join us as George receives the Sacrament of Holy Baptism, welcomed into the family of faith.",
+        "11:30 AM",
+        "Arunapuram, Pala",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception & Lunch",
+        "Elite Hall",
+        "Following the baptism, please join us for lunch as we celebrate this blessed day together.",
+        "12:45 PM",
+        "Sunstar Convention Centre, Arunapuram, Pala",
+        "View on Map"
+      ],
+      "schedule": [
+        "11:30 AMHoly BaptismThe Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "12:45 PMReception & LunchLunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "faq": [
+        "What time does the baptism begin?The Holy Baptism begins at 11:30 AM at St. Thomas Church, Arunapuram, Pala.",
+        "Where is the reception?The Reception & Lunch begins at 12:45 PM at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "footer": {
+        "names": [
+          "George"
+        ],
+        "address": "St. Thomas Church, Arunapuram, Pala.",
+        "date": "3 january, 2027"
+      },
+      "maps": [
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "Surrounded by love and blessings letters=28 unrevealed=0",
+        "A celebration of faith in Pala letters=25 unrevealed=0",
+        "George’s Baptism Day letters=18 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "George letters=6 unrevealed=3"
+      ],
+      "overflowX": 0,
+      "docH": 8041
+    }
+  },
+  "mobile": {
+    "logs": [],
+    "snapshot": {
+      "title": "Amorette",
+      "description": "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.",
+      "hero": {
+        "eyebrow": "the holy baptism of",
+        "names": [
+          "",
+          "George",
+          ""
+        ],
+        "date": "sundayjan332027pala"
+      },
+      "monogram": [
+        "H3:framer-styles-preset-194cf46:",
+        "H3:framer-styles-preset-194cf46:G",
+        "H3:framer-styles-preset-194cf46:"
+      ],
+      "nav": [
+        "rsvp"
+      ],
+      "h2": [
+        "George",
+        "With grateful hearts, we invite you to celebrate the Holy Baptism of George",
+        "Surrounded by love and blessings",
+        "A celebration of faith in Pala",
+        "George’s Baptism Day",
+        "Questions",
+        "Will you be joining us?",
+        "George"
+      ],
+      "ceremonyCard": [
+        "Holy Baptism",
+        "St. Thomas Church",
+        "Join us as George receives the Sacrament of Holy Baptism, welcomed into the family of faith.",
+        "11:30 AM",
+        "Arunapuram, Pala",
+        "View on Map"
+      ],
+      "receptionCard": [
+        "Reception & Lunch",
+        "Elite Hall",
+        "Following the baptism, please join us for lunch as we celebrate this blessed day together.",
+        "12:45 PM",
+        "Sunstar Convention Centre, Arunapuram, Pala",
+        "View on Map"
+      ],
+      "schedule": [
+        "11:30 AMHoly BaptismThe Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "12:45 PMReception & LunchLunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "faq": [
+        "What time does the baptism begin?The Holy Baptism begins at 11:30 AM at St. Thomas Church, Arunapuram, Pala.",
+        "Where is the reception?The Reception & Lunch begins at 12:45 PM at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala."
+      ],
+      "footer": {
+        "names": [
+          "George",
+          ""
+        ],
+        "address": "St. Thomas Church, Arunapuram, Pala.",
+        "date": "3 january, 2027"
+      },
+      "maps": [
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        },
+        {
+          "href": null,
+          "target": null,
+          "rel": null,
+          "reactHref": "undefined",
+          "w": 109,
+          "h": 17
+        }
+      ],
+      "flowerLabels": [
+        "Catch bouquet"
+      ],
+      "splitHeadings": [
+        "George letters=6 unrevealed=0",
+        " letters=0 unrevealed=0",
+        "With grateful hearts, we invite you to c letters=63 unrevealed=0",
+        "Surrounded by love and blessings letters=28 unrevealed=0",
+        "A celebration of faith in Pala letters=25 unrevealed=0",
+        "George’s Baptism Day letters=18 unrevealed=0",
+        "Questions letters=9 unrevealed=0",
+        "Will you be joining us? letters=19 unrevealed=0",
+        "George letters=6 unrevealed=3",
+        " letters=0 unrevealed=0"
+      ],
+      "overflowX": 0,
+      "docH": 7616
+    }
+  }
+}
