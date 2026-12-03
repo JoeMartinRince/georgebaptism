@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amorette Template Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, formal technical audit for a family project; conclusion first, every fact kept.
+IDEA: the page behaves like an engraved invitation card's spec sheet — paper ground, hairline rules.
+PICTURE: a two-layer diagram showing snapshot HTML handing over to the Framer bundles, with edit points marked.
+COLOUR and TYPE: Amorette's own paper #f4f1ed, ink #2d2926, beige hairlines, champagne-gold accent; Cormorant Infant + Montserrat.
+LAYOUT: one column up to 1000px, section link row, tables that stack on phones.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ed,#1c1a18);--card:light-dark(#fbf9f6,#252220);--ink:light-dark(#2d2926,#ede7e0);
+--mute:light-dark(#71675f,#b3a99f);--line:light-dark(#d8d0c8,#3d3833);--gold:light-dark(#9a7a3c,#d2b277);
+--gold-bg:light-dark(#efe5d1,#3a3122);--red:light-dark(#9b3b2a,#e59580);--red-bg:light-dark(#f3e1da,#3d2520);
+--ok:light-dark(#4f6b4a,#a9c7a2);--ok-bg:light-dark(#e3eadc,#26301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(36px,6vw,72px) 0 24px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:"Cormorant Infant",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.6vw,36px);margin-bottom:14px}
+h3{font-size:22px;margin:22px 0 8px}
+.lede{font-size:17px;max-width:68ch;color:var(--mute);margin:14px 0 0}
+.meta{font-size:13px;color:var(--mute);margin-top:16px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:99px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--gold);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+p{max-width:70ch}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.v b{display:block;font-family:"Cormorant Infant",serif;font-size:22px;margin-bottom:4px}
+.v p{margin:0;font-size:15px;color:var(--mute)}
+code{font-size:13.5px;background:var(--gold-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td:first-child{font-weight:500}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-ok{background:var(--ok-bg);color:var(--ok)}.t-no{background:var(--red-bg);color:var(--red)}.t-gold{background:var(--gold-bg);color:var(--gold)}
+/* diagram */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;margin:22px 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h3{margin:0 0 4px;font-size:21px}
+.box .sub{font-size:13px;color:var(--mute);margin-bottom:10px}
+.box ul{margin:0;padding:0;list-style:none;font-size:14px}
+.box li{padding:6px 0;border-top:1px dashed var(--line)}
+.box li.edit{color:var(--gold);font-weight:500}
+.box li.lock{color:var(--red)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .le::before{background:var(--gold)}.legend .ll::before{background:var(--red)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:34px}}
+ol.plan{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.plan>li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-top:1px solid var(--line)}
+ol.plan>li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:600 18px/36px "Cormorant Infant",serif;text-align:center}
+ol.plan b{display:block;margin-bottom:2px}
+ul.clean{padding-left:20px}ul.clean li{margin:6px 0}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.risk div{border-left:3px solid var(--red);background:var(--card);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.risk b{display:block;margin-bottom:2px}
+footer{padding:28px 0 48px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Amorette template audit: preserve the Framer runtime, edit content in place</h1>
+<p class="lede">A read-only audit of the original Amorette Framer export, done before turning it into a baptism invitation for baby George. No project files were changed.</p>
+<p class="meta">Audited 3 December 2026 · Source: <code>amorette-copy-site (2).zip</code> (Framer build 1683339)</p>
+<div class="verdict">
+<div class="v"><b>Clean original found</b><p><code>amorette-copy-site (2).zip</code> is the untouched export. The <code>(2)</code> folder still matches it file for file. The only difference is 8 extra, unused files.</p></div>
+<div class="v"><b>Why animations broke before</b><p>The <code>Downloads\baptism</code> folder is a from-scratch rebuild (14 KB HTML). It replaced the Framer runtime that drives every effect.</p></div>
+<div class="v"><b>The safe approach</b><p>Change only text strings, colour tokens and image files in place, in both the HTML snapshot and the page bundle. Never touch the runtime.</p></div>
+</div>
+</header>
+</div>
+<nav class="scroll wrap" aria-label="Sections">
+<a href="#copies">Copies</a><a href="#architecture">Architecture</a><a href="#animations">Animations</a><a href="#safe">Safe to edit</a><a href="#preserve">Must preserve</a><a href="#risks">Risks</a><a href="#plan">Plan</a><a href="#questions">Open questions</a>
+</nav>
+<main class="wrap">
+
+<section id="copies">
+<h2>1. Which copy is the original</h2>
+<table class="stack">
+<thead><tr><th>Location</th><th>State</th><th>Use?</th></tr></thead>
+<tbody>
+<tr><td><code>Downloads\amorette-copy-site (2).zip</code></td><td>Clean original from 3 Dec, 18:15. There is a byte-identical copy in OneDrive\Documents.</td><td><span class="tag t-ok">Source of truth</span></td></tr>
+<tr><td><code>Downloads\amorette-copy-site (2)\</code></td><td>All 440 original files match the zip. A previous agent added <code>baptism.js</code>, <code>baptism-animator.js</code>, <code>baptism.css</code>, <code>baptism-fonts.css</code>, <code>server.mjs</code>, <code>package.json</code>, <code>README.md</code> and <code>.gitignore</code>. <code>index.html</code> never loads them.</td><td><span class="tag t-gold">Usable, needs cleanup</span></td></tr>
+<tr><td><code>Downloads\baptism\</code></td><td>A rebuild with its own <code>app.js</code> and <code>styles.css</code>. The Framer runtime is gone, so the original animations are gone too.</td><td><span class="tag t-no">Do not use</span></td></tr>
+<tr><td><code>amorette-copy-site\</code>, <code>(1)\</code></td><td>Older November wedding versions, made with a different Framer build.</td><td><span class="tag t-no">Do not mix in</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="architecture">
+<h2>2. Project architecture</h2>
+<p>This is not hand-written HTML and CSS. It is a <b>Framer site captured by a site copier ("f2c")</b>. A pre-rendered HTML snapshot plays the entrance animations at once. The Framer React bundle then takes over ("hydrates") the page and becomes the real source of content and motion.</p>
+
+<div class="flow" role="img" aria-label="Diagram: index.html snapshot, then appear engine, then Framer bundles take over the page">
+<div class="box"><h3>index.html snapshot</h3><div class="sub">383 KB · loads first</div><ul>
+<li class="edit">Text, rendered 3× (desktop / tablet / phone)</li>
+<li class="edit">Colour tokens in the <code>:root</code> CSS</li>
+<li>Typography presets and breakpoint CSS</li>
+<li class="lock">URL-rewrite shim (38 KB map)</li>
+<li class="lock">Service worker registration</li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="box"><h3>Appear engine</h3><div class="sub">inline, runs before React</div><ul>
+<li class="lock"><code>var animator=…</code> (11 KB)</li>
+<li class="lock"><code>__framer__appearAnimationsContent</code> JSON</li>
+<li class="lock"><code>__framer__breakpoints</code></li>
+<li class="lock">Targets <code>data-framer-appear-id</code></li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="box"><h3>Framer bundles</h3><div class="sub">take over the page</div><ul>
+<li class="edit">Page module <code>y6ZSY….mjs</code>: text, images, effect settings</li>
+<li class="edit"><code>shared-lib</code>: metadata, falling flowers</li>
+<li class="lock"><code>framer</code> · <code>motion</code> · <code>react</code> runtimes</li>
+<li class="lock"><code>script_main</code> router</li></ul></div>
+</div>
+<div class="legend"><span class="le">Content can be edited here (strings only)</span><span class="ll">Must not be rewritten</span></div>
+
+<h3>Files</h3>
+<table class="stack">
+<thead><tr><th>File</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>Snapshot markup and CSS, colour tokens, the URL shim, the appear engine and its data, then the <code>script_main</code> module.</td></tr>
+<tr><td><code>f2c-sw.js</code></td><td>Service worker. Serves the local copies of Framer CDN files. Needs the site served from its root folder over http.</td></tr>
+<tr><td><code>script_main.gzaHRW6H.mjs</code></td><td>Entry point and router. Two routes (Home, 404), scroll restoration, section anchors.</td></tr>
+<tr><td><code>framer.C4xVyJAv.mjs</code>, <code>motion.DuD-qLLK.mjs</code>, <code>react.BgZEIVeh.mjs</code>, <code>toplevel-deps</code>, <code>chunk.B3RYC8bk</code>, <code>rolldown-runtime</code></td><td>Framer runtime, Framer Motion and React.</td></tr>
+<tr><td><code>y6ZSYUymxHaX….Dh-FeRnD.mjs</code></td><td>The Home page (182 KB): every section, text, image reference, animation setting and local component (hero names, FAQ item, RSVP form, nav, date ring, number counter).</td></tr>
+<tr><td><code>shared-lib.I8Ksv-Dq.mjs</code></td><td>Font loading, page titles, section anchor IDs, and the custom falling-flower component.</td></tr>
+<tr><td><code>W-bszGr9…</code>, <code>PX9hIOIVM…</code>, <code>aohX…</code></td><td>The 404 page, the "Made in Framer" badge, and an empty custom-code slot.</td></tr>
+<tr><td><code>searchIndex-q02POgHq65cG.json</code></td><td>Site search index. Contains the wedding text.</td></tr>
+<tr><td><code>assets/framerusercontent.com/images</code></td><td>69 images: engraved flowers and illustrations, venue photos, corner frames. Most come in several size variants.</td></tr>
+<tr><td>Fonts</td><td>16 woff2 in <code>framerusercontent.com/assets</code> and 15 in <code>fonts.gstatic.com</code>: Cormorant Infant (display), Montserrat (body), Inter (badge, fallback).</td></tr>
+<tr><td><code>app.framerstatic.com</code>, <code>*.framercanvas.com</code></td><td>Framer editor chunks the copier also downloaded (310+ files). Essentially unused by the live page.</td></tr>
+</tbody>
+</table>
+
+<h3>Design tokens and breakpoints</h3>
+<p>Colours: <code>#f4f1ed</code> paper, <code>#d8d0c8</code> and <code>#b8aca2</code> beige lines, <code>#978a80</code>, <code>#71675f</code> and <code>#5e554f</code> muted text, <code>#2d2926</code> ink, <code>#fff</code>.<br>Breakpoints: desktop ≥ 1200px · tablet 810–1199.98px · phone ≤ 809.98px. Each is pre-rendered as its own <code>ssr-variant</code>.<br>Sections in order: hero · <code>#message</code> · <code>#story</code> · <code>#images</code> · <code>#ceremony</code> · <code>#schedule</code> (7 items) · <code>#faq</code> (10 questions) · <code>#rsvp</code> · footer.</p>
+</section>
+
+<section id="animations">
+<h2>3. Animation inventory</h2>
+<p>Each effect below was traced to the code that triggers and runs it, not just to a class name.</p>
+<table class="stack">
+<thead><tr><th>Effect</th><th>How it is triggered and run</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Hero entrance</td><td>Runs before React loads. <code>animator.animateAppearEffects()</code> reads the appear JSON and animates 14 elements by <code>data-framer-appear-id</code>, from opacity 0.001 and ±10px to visible over 2s, ease [0.44, 0, 0.56, 1]. Each breakpoint has its own settings.</td><td><code>index.html</code> inline scripts; IDs in the page module</td></tr>
+<tr><td>Name text reveal</td><td>Framer Text Effect: appear, split by character, on mount, blur(10px) and 10px rise, 2s, 1s start delay. Component props <code>name1</code>/<code>name2</code> default to Charlotte and Oliver.</td><td>Page module configs <code>kn</code>/<code>An</code>, component <code>Fn</code>/<code>Nn</code>; run by <code>framer.mjs</code></td></tr>
+<tr><td>Title text reveals</td><td>Three more Text Effects (one line-split, two character-split) with an on-view trigger.</td><td>Page module (effect <code>Dr</code>)</td></tr>
+<tr><td>Scroll-in fades</td><td>61 layers with <code>__framer__styleAppearEffectEnabled</code>, enter/exit/animate, play once, and a threshold. Framer's IntersectionObserver fires them.</td><td>Page module (settings), <code>framer.mjs</code> (engine)</td></tr>
+<tr><td>Scroll-linked transforms</td><td>12 transform triggers (8 on scroll target, 4 on view) with a spring. For example, the hero frame scales to 0.7 and fades as the next section arrives.</td><td>Page module</td></tr>
+<tr><td>Image reveal</td><td>No separate mask script. Story images (layers <code>1–4</code>, <code>Image wrap</code>, <code>Frame</code>, corners <code>Tl/Tr/Bl/Br</code>) reveal through the fades and transforms above.</td><td>Page module</td></tr>
+<tr><td>Rotating ring</td><td>Infinite <code>__framer__loop</code> on a conic gradient masked by an SVG (layer "Conic"). Pauses offscreen.</td><td>Page module</td></tr>
+<tr><td>Number counter</td><td>Animates numbers using IntersectionObserver and requestAnimationFrame. Probably the date digits. It is not a countdown.</td><td>Page module, functions <code>ze</code>/<code>Be</code></td></tr>
+<tr><td>Falling flowers</td><td>Component <code>oe</code> injects keyframes (<code>weddingFlowerFall</code>, <code>…Drift*</code>, <code>…Rotate</code>, <code>…Flutter</code>, <code>…CaughtRise</code>). Random spaced positions; each flower respawns on every loop. Page settings: fall mode, 7 flowers, 10s, 100px, 3 flower PNGs. A scroll-target wrapper fades the layer by section.</td><td><code>shared-lib</code> (component), page module about char 63,585 (instance)</td></tr>
+<tr><td>Flower catching</td><td>Click, Enter or Space ("Catch bouquet") swaps in a bouquet image and plays the rise animation, then respawns the flower. Mouse repulsion is built in but switched off.</td><td>Same files</td></tr>
+<tr><td>Hover and tap</td><td>The FAQ item toggles between Default and Opened on tap and has a hover variant. Other hovers are CSS in the snapshot (not every rule checked).</td><td>Page module (<code>Vt</code>/<code>Ut</code>), <code>index.html</code> CSS</td></tr>
+<tr><td>Page transitions</td><td>None. It is a single page. Nav links smooth-scroll to section anchors.</td><td><code>script_main</code>, <code>shared-lib</code></td></tr>
+<tr><td>Navigation</td><td>Monogram nav with section links. On phones a "menu" button switches variants. The open/close animation is not yet fully traced.</td><td>Page module</td></tr>
+<tr><td>Mobile</td><td>No phone-only effects. Phones get their own appear settings, and reduced-motion preferences are respected.</td><td><code>index.html</code>, page module</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="safe">
+<h2>4. Safe to edit, carefully</h2>
+<ul class="clean">
+<li><b>Text strings</b>, edited in place in three places that must match: the page module, the snapshot text in <code>index.html</code> (every breakpoint copy), and the search index.</li>
+<li><b>Title and meta tags</b> in <code>index.html</code>, plus <code>title</code>/<code>description</code> in <code>shared-lib</code>.</li>
+<li><b>Colour token values</b> in the <code>:root</code> CSS, plus the matching <code>rgb(…)</code> fallbacks written in the JS.</li>
+<li><b>Image files</b>, replaced in place with the same filename, format, aspect ratio and every size variant. This includes the flower and bouquet images.</li>
+<li><b>Hiding the Framer badge and remix overlay</b> with a CSS rule, not by deleting scripts.</li>
+</ul>
+</section>
+
+<section id="preserve">
+<h2>5. Must be preserved</h2>
+<ul class="clean">
+<li>All runtime bundles (<code>framer</code>, <code>motion</code>, <code>react</code>, <code>toplevel-deps</code>, <code>chunk</code>, <code>rolldown-runtime</code>, <code>script_main</code>) and every hashed filename, because modules import each other by exact name.</li>
+<li>The inline <code>animator</code> script, the appear JSON, the breakpoints JSON and the appear-runner script.</li>
+<li>Every <code>data-framer-appear-id</code>, <code>framer-*</code> class, <code>data-framer-name</code>, <code>data-styles-preset</code> and <code>ssr-variant</code> wrapper.</li>
+<li>The URL-rewrite shim, <code>f2c-sw.js</code> and the <code>assets/</code> folder structure.</li>
+<li>The flower component logic and all <code>__framer__*</code> animation props.</li>
+</ul>
+</section>
+
+<section id="risks">
+<h2>6. Risks and compatibility issues</h2>
+<div class="risk">
+<div><b>Edit drift (hydration mismatch)</b>If only the HTML changes, React redraws the wedding text. If only the JS changes, text flashes and entrance animations replay or snap.</div>
+<div><b>Three copies of the text</b>Each breakpoint has its own snapshot. Miss one and that device size shows the old text.</div>
+<div><b>Fixed image sizes</b>Pixel sizes are hard-coded in the JS. George's photo must be cropped to the original ratio, and every size variant replaced.</div>
+<div><b>Must be served over http</b>Opening the file directly breaks the service worker and the URL shim. Use hard reloads while testing.</div>
+<div><b>Engraved art is image-based</b>Token changes won't tint the sepia illustrations powder blue or gold. That needs recoloured images or a decision to keep them.</div>
+<div><b>No countdown exists</b>It has to be added as an isolated element and script, without touching Framer's code.</div>
+<div><b>RSVP posts to Framer</b>The form probably won't submit when self-hosted (not yet verified). Needs a form service, a WhatsApp/email link, or removal.</div>
+<div><b>Two-name layout</b>The hero reads "Charlotte &amp; Oliver", and the eyebrow line contains the original typo "weeding". A single name needs a layout choice.</div>
+<div><b>Licensing</b>Self-hosting a copied Framer export may conflict with Framer's or the template's terms. Editing inside Framer avoids this.</div>
+</div>
+</section>
+
+<section id="plan">
+<h2>7. Implementation plan</h2>
+<ol class="plan">
+<li><b>Choose the route</b>Option A: remix Amorette in the Framer editor (safest for animations and licensing). Option B: edit the exported files. The steps below follow Option B.</li>
+<li><b>Baseline</b>Extract the zip fresh into a new <code>george-baptism</code> folder and save a clean first version. Serve it locally. Record screenshots and screen recordings at 1440, 1024 and 390px, and write a checklist of every animation above.</li>
+<li><b>Text, one section at a time</b>Hero, message, story, ceremony and reception, schedule, FAQ, footer. Change the page module, all three HTML copies and the search index together. Check the console and compare against the baseline after each section.</li>
+<li><b>Photos</b>Use George's real photograph (no AI-generated images). Crop it to the original frame ratio and produce the matching size variants under the original filenames.</li>
+<li><b>Palette</b>Remap the tokens toward ivory, soft beige and champagne gold, with powder blue as an accent, and update the JS fallbacks. Check text contrast. Decide separately whether to recolour the engraved art.</li>
+<li><b>Countdown</b>Add an isolated <code>countdown.js</code> and one empty host element in the hero or message section. Style it with the existing typography presets, inside an already-animated container so it inherits the entrance.</li>
+<li><b>RSVP and cleanup</b>Handle the RSVP as decided. Hide the badge and remix overlay with CSS. Update meta tags and favicon. Remove the previous agent's unused files.</li>
+<li><b>Final check</b>Test all three breakpoints, flower catching (mouse and keyboard), reduced motion and every nav anchor. Compare each animation against the baseline recording.</li>
+</ol>
+</section>
+
+<section id="questions">
+<h2>8. Open questions before work starts</h2>
+<ul class="clean">
+<li>Route: edit in Framer, or edit the exported files?</li>
+<li>George's photograph.</li>
+<li>Exact text for each section: parents, godparents, church, reception venue, date and times.</li>
+<li>How the hero should read with one name, in place of the two-name "&amp;" layout.</li>
+<li>What to do with the RSVP form.</li>
+<li>Where the site will be hosted.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Read-only audit. The original files were inspected from extracted copies; nothing in the project folders was modified.</footer>
+</body>
+</html>

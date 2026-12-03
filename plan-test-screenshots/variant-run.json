@@ -1,0 +1,902 @@
+{
+  "base-desktop": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 9
+    },
+    "hero": {
+      "viewportW": 1440,
+      "names": {
+        "x": 40,
+        "y": 486,
+        "w": 436,
+        "h": 130,
+        "cx": 258
+      },
+      "namesParent": {
+        "x": 40,
+        "y": 486,
+        "w": 436,
+        "h": 130,
+        "cx": 258
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "Charlotte",
+          "box": {
+            "x": 40,
+            "y": 486,
+            "w": 436,
+            "h": 65,
+            "cx": 258
+          },
+          "ink": {
+            "x": 133,
+            "y": 474,
+            "w": 249,
+            "h": 88,
+            "cx": 258
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "Oliver",
+          "box": {
+            "x": 40,
+            "y": 551,
+            "w": 436,
+            "h": 65,
+            "cx": 258
+          },
+          "ink": {
+            "x": 177,
+            "y": 539,
+            "w": 162,
+            "h": 88,
+            "cx": 258
+          }
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "&",
+          "box": {
+            "x": 234,
+            "y": 519,
+            "w": 47,
+            "h": 65,
+            "cx": 258
+          },
+          "ink": {
+            "x": 234,
+            "y": 507,
+            "w": 47,
+            "h": 88,
+            "cx": 258
+          }
+        }
+      ],
+      "letters": 9,
+      "lettersDone": 9,
+      "eyebrow": {
+        "x": 182,
+        "y": 408,
+        "w": 151,
+        "h": 54,
+        "cx": 258
+      },
+      "date": {
+        "x": 964,
+        "y": 442,
+        "w": 436,
+        "h": 140,
+        "cx": 1182
+      },
+      "gapEyebrowToNames": 24,
+      "gapNamesToDate": -174
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 164,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 164,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "3",
+          "h": 164,
+          "txt": "4:45 PM Aperitivo Raise a glass, enjoy I",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "4",
+          "h": 164,
+          "txt": "6:00 PM Dinner & Toasts A candlelit dinn",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "5",
+          "h": 164,
+          "txt": "8:30 PM First Dance Meet us on the terra",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "6",
+          "h": 164,
+          "txt": "9:00 PM Celebration The dance floor open",
+          "op": "1.00/1.00/0.00"
+        },
+        {
+          "name": "7",
+          "h": 164,
+          "txt": "12:00 AM Farewell One final embrace befo",
+          "op": "0.00/0.00/0.00"
+        }
+      ],
+      "scheduleSectionH": 2165,
+      "faqCount": 10,
+      "faqH": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?",
+        "Are children invited?",
+        "What should I wear?",
+        "What time should I arrive?",
+        "Will the wedding take place outdoors?",
+        "Is transportation provided?",
+        "Can I take photographs during the ceremony?",
+        "What if I have dietary requirements?",
+        "Is parking available?"
+      ],
+      "faqSectionH": 1138,
+      "docH": 9943
+    },
+    "faqToggle": [
+      "#1 60(Deffault) -> 146(Opened)",
+      "#2 60(Deffault) -> 60(Deffault)",
+      "#1 146(Opened) -> 60(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  },
+  "base-tablet": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 9
+    },
+    "hero": {
+      "viewportW": 1024,
+      "names": {
+        "x": 40,
+        "y": 495,
+        "w": 944,
+        "h": 115,
+        "cx": 512
+      },
+      "namesParent": {
+        "x": 40,
+        "y": 495,
+        "w": 944,
+        "h": 115,
+        "cx": 512
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "Charlotte",
+          "box": {
+            "x": 40,
+            "y": 495,
+            "w": 944,
+            "h": 58,
+            "cx": 512
+          },
+          "ink": {
+            "x": 400,
+            "y": 485,
+            "w": 224,
+            "h": 77,
+            "cx": 512
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "Oliver",
+          "box": {
+            "x": 40,
+            "y": 553,
+            "w": 944,
+            "h": 58,
+            "cx": 512
+          },
+          "ink": {
+            "x": 440,
+            "y": 543,
+            "w": 145,
+            "h": 77,
+            "cx": 512
+          }
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "&",
+          "box": {
+            "x": 491,
+            "y": 524,
+            "w": 41,
+            "h": 58,
+            "cx": 512
+          },
+          "ink": {
+            "x": 491,
+            "y": 514,
+            "w": 41,
+            "h": 77,
+            "cx": 512
+          }
+        }
+      ],
+      "letters": 9,
+      "lettersDone": 9,
+      "eyebrow": {
+        "x": 437,
+        "y": 451,
+        "w": 151,
+        "h": 32,
+        "cx": 512
+      },
+      "date": {
+        "x": 40,
+        "y": 626,
+        "w": 944,
+        "h": 120,
+        "cx": 512
+      },
+      "gapEyebrowToNames": 12,
+      "gapNamesToDate": 16
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 159,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 159,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "3",
+          "h": 159,
+          "txt": "4:45 PM Aperitivo Raise a glass, enjoy I",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "4",
+          "h": 159,
+          "txt": "6:00 PM Dinner & Toasts A candlelit dinn",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "5",
+          "h": 159,
+          "txt": "8:30 PM First Dance Meet us on the terra",
+          "op": "0.00/0.00/0.00"
+        },
+        {
+          "name": "6",
+          "h": 159,
+          "txt": "9:00 PM Celebration The dance floor open",
+          "op": "0.00/0.00/0.00"
+        },
+        {
+          "name": "7",
+          "h": 159,
+          "txt": "12:00 AM Farewell One final embrace befo",
+          "op": "0.00/0.00/0.00"
+        }
+      ],
+      "scheduleSectionH": 2115,
+      "faqCount": 10,
+      "faqH": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?",
+        "Are children invited?",
+        "What should I wear?",
+        "What time should I arrive?",
+        "Will the wedding take place outdoors?",
+        "Is transportation provided?",
+        "Can I take photographs during the ceremony?",
+        "What if I have dietary requirements?",
+        "Is parking available?"
+      ],
+      "faqSectionH": 1087,
+      "docH": 10027
+    },
+    "faqToggle": [
+      "#1 56(Deffault) -> 141(Opened)",
+      "#2 56(Deffault) -> 56(Deffault)",
+      "#1 141(Opened) -> 56(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  },
+  "base-mobile": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 9
+    },
+    "hero": {
+      "viewportW": 390,
+      "names": {
+        "x": 20,
+        "y": 561,
+        "w": 350,
+        "h": 101,
+        "cx": 195
+      },
+      "namesParent": {
+        "x": 20,
+        "y": 561,
+        "w": 350,
+        "h": 101,
+        "cx": 195
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "Charlotte",
+          "box": {
+            "x": 20,
+            "y": 561,
+            "w": 350,
+            "h": 50,
+            "cx": 195
+          },
+          "ink": {
+            "x": 98,
+            "y": 552,
+            "w": 195,
+            "h": 68,
+            "cx": 195
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "Oliver",
+          "box": {
+            "x": 20,
+            "y": 611,
+            "w": 350,
+            "h": 50,
+            "cx": 195
+          },
+          "ink": {
+            "x": 132,
+            "y": 602,
+            "w": 126,
+            "h": 68,
+            "cx": 195
+          }
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "&",
+          "box": {
+            "x": 177,
+            "y": 586,
+            "w": 37,
+            "h": 50,
+            "cx": 195
+          },
+          "ink": {
+            "x": 177,
+            "y": 577,
+            "w": 37,
+            "h": 68,
+            "cx": 195
+          }
+        }
+      ],
+      "letters": 9,
+      "lettersDone": 9,
+      "eyebrow": {
+        "x": 20,
+        "y": 522,
+        "w": 350,
+        "h": 14,
+        "cx": 195
+      },
+      "date": {
+        "x": 20,
+        "y": 686,
+        "w": 350,
+        "h": 98,
+        "cx": 195
+      },
+      "gapEyebrowToNames": 24,
+      "gapNamesToDate": 24
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 137,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 137,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "3",
+          "h": 137,
+          "txt": "4:45 PM Aperitivo Raise a glass, enjoy I",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "4",
+          "h": 164,
+          "txt": "6:00 PM Dinner & Toasts A candlelit dinn",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "5",
+          "h": 137,
+          "txt": "8:30 PM First Dance Meet us on the terra",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "6",
+          "h": 164,
+          "txt": "9:00 PM Celebration The dance floor open",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "7",
+          "h": 164,
+          "txt": "12:00 AM Farewell One final embrace befo",
+          "op": "1.00/1.00/0.00"
+        }
+      ],
+      "scheduleSectionH": 1665,
+      "faqCount": 10,
+      "faqH": [
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        78,
+        51,
+        51
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?",
+        "Are children invited?",
+        "What should I wear?",
+        "What time should I arrive?",
+        "Will the wedding take place outdoors?",
+        "Is transportation provided?",
+        "Can I take photographs during the ceremony?",
+        "What if I have dietary requirements?",
+        "Is parking available?"
+      ],
+      "faqSectionH": 1046,
+      "docH": 9259
+    },
+    "faqToggle": [
+      "#1 51(Deffault) -> 191(Opened)",
+      "#2 51(Deffault) -> 51(Deffault)",
+      "#1 191(Opened) -> 51(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  },
+  "variant-desktop": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 6
+    },
+    "hero": {
+      "viewportW": 1440,
+      "names": {
+        "x": 40,
+        "y": 519,
+        "w": 436,
+        "h": 65,
+        "cx": 258
+      },
+      "namesParent": {
+        "x": 40,
+        "y": 519,
+        "w": 436,
+        "h": 65,
+        "cx": 258
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "George",
+          "box": {
+            "x": 40,
+            "y": 519,
+            "w": 436,
+            "h": 65,
+            "cx": 258
+          },
+          "ink": {
+            "x": 166,
+            "y": 507,
+            "w": 185,
+            "h": 88,
+            "cx": 258
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "",
+          "box": {
+            "x": 40,
+            "y": 583,
+            "w": 436,
+            "h": 0,
+            "cx": 258
+          },
+          "ink": null
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "",
+          "box": {
+            "x": 258,
+            "y": 551,
+            "w": 0,
+            "h": 0,
+            "cx": 258
+          },
+          "ink": null
+        }
+      ],
+      "letters": 6,
+      "lettersDone": 6,
+      "eyebrow": {
+        "x": 182,
+        "y": 441,
+        "w": 151,
+        "h": 54,
+        "cx": 258
+      },
+      "date": {
+        "x": 964,
+        "y": 442,
+        "w": 436,
+        "h": 140,
+        "cx": 1182
+      },
+      "gapEyebrowToNames": 24,
+      "gapNamesToDate": -141
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 164,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 164,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        }
+      ],
+      "scheduleSectionH": 843,
+      "faqCount": 2,
+      "faqH": [
+        60,
+        60
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?"
+      ],
+      "faqSectionH": 464,
+      "docH": 7948
+    },
+    "faqToggle": [
+      "#1 60(Deffault) -> 146(Opened)",
+      "#2 60(Deffault) -> TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')\n    at <anonymous>:1:175\n    at <anonymous>:1:237",
+      "#1 146(Opened) -> 60(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4174/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  },
+  "variant-tablet": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 6
+    },
+    "hero": {
+      "viewportW": 1024,
+      "names": {
+        "x": 40,
+        "y": 524,
+        "w": 944,
+        "h": 58,
+        "cx": 512
+      },
+      "namesParent": {
+        "x": 40,
+        "y": 524,
+        "w": 944,
+        "h": 58,
+        "cx": 512
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "George",
+          "box": {
+            "x": 40,
+            "y": 524,
+            "w": 944,
+            "h": 58,
+            "cx": 512
+          },
+          "ink": {
+            "x": 429,
+            "y": 514,
+            "w": 166,
+            "h": 77,
+            "cx": 512
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "",
+          "box": {
+            "x": 40,
+            "y": 581,
+            "w": 944,
+            "h": 0,
+            "cx": 512
+          },
+          "ink": null
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "",
+          "box": {
+            "x": 512,
+            "y": 553,
+            "w": 0,
+            "h": 0,
+            "cx": 512
+          },
+          "ink": null
+        }
+      ],
+      "letters": 6,
+      "lettersDone": 6,
+      "eyebrow": {
+        "x": 437,
+        "y": 479,
+        "w": 151,
+        "h": 32,
+        "cx": 512
+      },
+      "date": {
+        "x": 40,
+        "y": 597,
+        "w": 944,
+        "h": 120,
+        "cx": 512
+      },
+      "gapEyebrowToNames": 12,
+      "gapNamesToDate": 16
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 159,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 159,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        }
+      ],
+      "scheduleSectionH": 822,
+      "faqCount": 2,
+      "faqH": [
+        56,
+        56
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?"
+      ],
+      "faqSectionH": 448,
+      "docH": 8096
+    },
+    "faqToggle": [
+      "#1 56(Deffault) -> 141(Opened)",
+      "#2 56(Deffault) -> TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')\n    at <anonymous>:1:175\n    at <anonymous>:1:237",
+      "#1 141(Opened) -> 56(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4174/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  },
+  "variant-mobile": {
+    "heroAt1200ms": {
+      "lettersDone": 0,
+      "letters": 6
+    },
+    "hero": {
+      "viewportW": 390,
+      "names": {
+        "x": 20,
+        "y": 611,
+        "w": 350,
+        "h": 50,
+        "cx": 195
+      },
+      "namesParent": {
+        "x": 20,
+        "y": 611,
+        "w": 350,
+        "h": 50,
+        "cx": 195
+      },
+      "parts": [
+        {
+          "sel": ".framer-1lcfsaf",
+          "text": "George",
+          "box": {
+            "x": 20,
+            "y": 611,
+            "w": 350,
+            "h": 50,
+            "cx": 195
+          },
+          "ink": {
+            "x": 122,
+            "y": 602,
+            "w": 146,
+            "h": 68,
+            "cx": 195
+          }
+        },
+        {
+          "sel": ".framer-12r4tpl",
+          "text": "",
+          "box": {
+            "x": 20,
+            "y": 662,
+            "w": 350,
+            "h": 0,
+            "cx": 195
+          },
+          "ink": null
+        },
+        {
+          "sel": ".framer-1l4szhr",
+          "text": "",
+          "box": {
+            "x": 195,
+            "y": 636,
+            "w": 0,
+            "h": 0,
+            "cx": 195
+          },
+          "ink": null
+        }
+      ],
+      "letters": 6,
+      "lettersDone": 6,
+      "eyebrow": {
+        "x": 20,
+        "y": 573,
+        "w": 350,
+        "h": 14,
+        "cx": 195
+      },
+      "date": {
+        "x": 20,
+        "y": 686,
+        "w": 350,
+        "h": 98,
+        "cx": 195
+      },
+      "gapEyebrowToNames": 24,
+      "gapNamesToDate": 24
+    },
+    "lists": {
+      "scheduleItems": [
+        {
+          "name": "1",
+          "h": 137,
+          "txt": "3:30 PM Guest Arrival Arrive, enjoy a we",
+          "op": "1.00/1.00/1.00"
+        },
+        {
+          "name": "2",
+          "h": 137,
+          "txt": "4:00 PM Ceremony Join us as we exchange ",
+          "op": "1.00/1.00/1.00"
+        }
+      ],
+      "scheduleSectionH": 700,
+      "faqCount": 2,
+      "faqH": [
+        51,
+        51
+      ],
+      "faqText": [
+        "When should I RSVP?",
+        "Can I bring a plus one?"
+      ],
+      "faqSectionH": 416,
+      "docH": 7663
+    },
+    "faqToggle": [
+      "#1 51(Deffault) -> 191(Opened)",
+      "#2 51(Deffault) -> TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')\n    at <anonymous>:1:175\n    at <anonymous>:1:237",
+      "#1 191(Opened) -> 51(Deffault)"
+    ],
+    "logs": [
+      "HTTP404 http://localhost:4174/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c2885"
+    ]
+  }
+}
