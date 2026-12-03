@@ -134,7 +134,7 @@ function applyOp(T, op, log) {
 }
 
 // ---------- approved content ----------
-const FAQ_REGION = ['className:`framer-135u6u7`', 'className:`framer-tjtgt5`'];
+const FAQ_REGION = ["className:`framer-135u6u7`", "className:`framer-1rywi6a`,\"data-framer-name\":`RSVP`"]; // FAQ list -> start of the RSVP section
 const MSG_OLD = "It would mean so much to have you beside us as we begin this new chapter together. Join us in Rome for a day filled with love, laughter, beautiful moments, and the people who have shaped our story.";
 const MSG_NEW = "Dr. Maria & Matts joyfully invite you to share in the Holy Baptism of their beloved George on Sunday, 3 January 2027 at St. Thomas Church, Arunapuram, Pala. Please join the family for lunch afterwards at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.";
 const STORY_OLD = "Some stories begin with a grand gesture. Ours began with an ordinary conversation that neither of us wanted to end.";
