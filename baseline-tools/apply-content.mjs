@@ -192,7 +192,7 @@ const STEPS = {
 
   2: { title: "Navigation label and M3 monogram", ops: [
     rep("nav", "children:`our story`", "children:`our family`", 2),
-    rep("html", ">our story<", ">our family<", 2),
+    rep("html", ">our story<", ">our family<", 1), // checklist said 2: the 2nd plain match is inside the message paragraph (step 4); the mobile menu is not in the snapshot
     rep("search", J("our story"), J("our family"), 1),
     rep("nav", "QTM4KHL8i:`C`,style:{width:`100%`},width:`100%`,Y2sDvEbzH:`O`", "QTM4KHL8i:``,style:{width:`100%`},width:`100%`,Y2sDvEbzH:``", 1),
     custom("M3: centred slot uses the monogram letter preset (nav)", (T, log) => {
@@ -209,11 +209,11 @@ const STEPS = {
       let n = 0, ok = true;
       T.html = T.html.replace(/(<div class="framer-0SFJA [^"]*"[^>]*>)([\s\S]*?)(<\/div><\/div><\/div>)/g, (m, a, body, z) => {
         n++;
-        const c1 = countOf(body, 'dir="auto">C</h3>'), c2 = countOf(body, 'dir="auto">O</h3>');
+        const c1 = countOf(body, '">C</h3>'), c2 = countOf(body, '">O</h3>');
         const re = /<p class="framer-text framer-styles-preset-12rdmci" data-styles-preset="SamHtlHSL"([^>]*)>&amp;<\/p>/g;
         const c3 = (body.match(re) || []).length;
         if (c1 !== 1 || c2 !== 1 || c3 !== 1) ok = false;
-        return a + body.replace('dir="auto">C</h3>', 'dir="auto"></h3>').replace('dir="auto">O</h3>', 'dir="auto"></h3>')
+        return a + body.replace('">C</h3>', '"></h3>').replace('">O</h3>', '"></h3>')
           .replace(re, '<h3 class="framer-text framer-styles-preset-194cf46" data-styles-preset="QkoqPr4eB"$1>G</h3>') + z;
       });
       log.push(`${ok && n === 2 ? "ok  " : "FAIL"} html   x${n}/2  monogram blocks: C,O emptied; & -> G in letter preset`);
