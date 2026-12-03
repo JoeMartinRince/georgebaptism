@@ -1,0 +1,53 @@
+{
+  "desktop": {
+    "heroScrollY": 0,
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c28858a&source=localhost&features=%7B%22edito"
+    ],
+    "bp": "72rtr7,1x6u3qw",
+    "reducedMotion": {
+      "at400ms": {
+        "n": 23,
+        "visible": 0,
+        "mm": true
+      },
+      "after6s": {
+        "flowerAnims": 14
+      }
+    }
+  },
+  "tablet": {
+    "heroScrollY": 0,
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c28858a&source=localhost&features=%7B%22edito"
+    ],
+    "bp": "sk0lc2,1cckrga",
+    "reducedMotion": {
+      "at400ms": {
+        "n": 23,
+        "visible": 0,
+        "mm": true
+      },
+      "after6s": {
+        "flowerAnims": 14
+      }
+    }
+  },
+  "mobile": {
+    "heroScrollY": 0,
+    "logs": [
+      "HTTP404 http://localhost:4173/assets/framer.com/edit?framerSiteId=e0cf09f7a3f4b3aeea596790889a234fadc51a701be6e92324f98ff17c28858a&source=localhost&features=%7B%22edito"
+    ],
+    "bp": "te23kn,10vvk7w",
+    "reducedMotion": {
+      "at400ms": {
+        "n": 18,
+        "visible": 3,
+        "mm": true
+      },
+      "after6s": {
+        "flowerAnims": 14
+      }
+    }
+  }
+}
