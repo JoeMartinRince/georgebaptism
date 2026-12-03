@@ -354,12 +354,12 @@ const STEPS = {
   ] },
 
   9: { title: "Footer", ops: [
-    rep("page", "children:`Charlotte`", "children:`George`", 2, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
-    rep("page", "children:`Oliver`", "children:``", 2, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
-    rep("page", "children:`&`", "children:``", 1, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
-    { ...rep("html", split("Charlotte"), split("George"), 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"']), label: "footer split Charlotte -> George" },
-    { ...rep("html", split("Oliver"), EMPTY_WORD, 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"']), label: "footer split Oliver -> empty nowrap span" },
-    rx("html", /(class="framer-jv8uhp"[^>]*><h2[^>]*>)&amp;(<\/h2>)/g, "$1$2", 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"'], "footer & -> empty"),
+    rep("page", "children:`Charlotte`", "children:`George`", 2, ['className:`framer-1gkz7as`,"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    rep("page", "children:`Oliver`", "children:``", 2, ['className:`framer-1gkz7as`,"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    rep("page", "children:`&`", "children:``", 1, ['className:`framer-1gkz7as`,"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    { ...rep("html", split("Charlotte"), split("George"), 2, ['class="framer-1gkz7as" data-framer-name="Names"', 'class="framer-1ib0qp9"']), label: "footer split Charlotte -> George" },
+    { ...rep("html", split("Oliver"), EMPTY_WORD, 2, ['class="framer-1gkz7as" data-framer-name="Names"', 'class="framer-1ib0qp9"']), label: "footer split Oliver -> empty nowrap span" },
+    rx("html", /(class="framer-jv8uhp"[^>]*><h2[^>]*>)&amp;(<\/h2>)/g, "$1$2", 2, ['class="framer-1gkz7as" data-framer-name="Names"', 'class="framer-1ib0qp9"'], "footer & -> empty"),
     rep("page", "children:`Largo di Porta San Pancrazio, Rome, Italy.`", "children:`St. Thomas Church, Arunapuram, Pala.`", 1),
     rep("html", ">Largo di Porta San Pancrazio, Rome, Italy.<", ">St. Thomas Church, Arunapuram, Pala.<", 1),
     rep("page", "children:`27 august, 2027`", "children:`3 january, 2027`", 1),
