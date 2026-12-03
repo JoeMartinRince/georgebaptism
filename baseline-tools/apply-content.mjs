@@ -1,0 +1,415 @@
+// Applies the approved George-baptism text changes, one checklist step at a time.
+// Usage (from the project root):
+//   node baseline-tools/apply-content.mjs <step 1-10> --dry-run   # report counts, write nothing
+//   node baseline-tools/apply-content.mjs <step 1-10>             # apply (only if every count matches)
+// Every edit is anchored and has an expected match count. If any count differs, the step aborts and
+// NO file is written. Edits are applied to in-memory copies; files are written only after all edits
+// and post-checks (JSON parse, node --check, <div> balance) pass.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "assets/framerusercontent.com/sites/5CMV9AMZrRu4VNsXNosstL/";
+const FILES = {
+  page: SITE + "y6ZSYUymxHaXEGQZQAdkJUU8Pwrj7YxmbhgV8rxKmXA.Dh-FeRnD.mjs",
+  nav: SITE + "toplevel-deps.BHJFF_M1.mjs",
+  shared: SITE + "shared-lib.I8Ksv-Dq.mjs",
+  html: "index.html",
+  search: SITE + "searchIndex-q02POgHq65cG.json",
+};
+
+// ---------- text helpers ----------
+const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const LETTER = '<span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">';
+const EMPTY_WORD = '<span style="white-space:nowrap"></span>'; // required for React hydration of empty text
+// Letter-split snapshot form used by Framer text effects (one nowrap span per word, one span per character).
+const split = (text) => text === "" ? EMPTY_WORD
+  : text.split(" ").map((w) => `<span style="white-space:nowrap">${[...w].map((c) => LETTER + escHtml(c) + "</span>").join("")}</span>`).join(" ");
+const flatten = (h) => h.replace(/<span style="display:inline-block;[^"]*">([^<]*)<\/span>/g, "$1").replace(/<span style="white-space:nowrap">([^<]*)<\/span>/g, "$1");
+const J = (s) => JSON.stringify(s); // JSON string literal (keeps UTF-8 characters literal)
+
+// ---------- edit primitives ----------
+// rep: exact replacement of every occurrence, inside an optional [startAnchor, endAnchor) region.
+const rep = (f, old, neu, n, region) => ({ kind: "rep", f, old, neu, n, region });
+// rx: regex replacement with expected count.
+const rx = (f, re, neu, n, region, label) => ({ kind: "rx", f, re, neu, n, region, label });
+// heading: letter-split heading in the html snapshot.
+const heading = (old, neu, n = 1, region) => ({ ...rep("html", split(old), split(neu), n, region), label: `split "${old}" -> "${neu}"` });
+// jdel: delete a string entry from a JSON array in the search index (all occurrences inside region, expected n).
+const jdel = (str, n = 1, region) => ({ kind: "jdel", f: "search", str, n, region });
+const cutJs = (firstAnchor, lastAnchor, callPrefix, label) => ({ kind: "cutJs", f: "page", firstAnchor, lastAnchor, callPrefix, label });
+const cutHtml = (startFn, endFn, label) => ({ kind: "cutHtml", f: "html", startFn, endFn, label });
+const custom = (label, fn) => ({ kind: "custom", label, fn });
+
+function regionOf(text, region) {
+  if (!region) return [0, text.length];
+  const [a, b] = region;
+  const s = text.indexOf(a);
+  if (s < 0 || text.indexOf(a, s + 1) >= 0) throw new Error(`region start anchor must occur exactly once: ${a}`);
+  const e = text.indexOf(b, s + a.length);
+  if (e < 0) throw new Error(`region end anchor not found: ${b}`);
+  return [s, e];
+}
+const countOf = (hay, needle) => needle === "" ? 0 : hay.split(needle).length - 1;
+
+// Bracket matcher for minified JS (handles template literals with ${...}, quotes).
+function matchParen(s, i) {
+  const st = [];
+  for (; i < s.length; i++) {
+    const ch = s[i], top = st[st.length - 1];
+    if (top === "`") {
+      if (ch === "\\") { i++; continue; }
+      if (ch === "`") { st.pop(); continue; }
+      if (ch === "$" && s[i + 1] === "{") { st.push("${"); i++; }
+      continue;
+    }
+    if (ch === "`") { st.push("`"); continue; }
+    if (ch === '"' || ch === "'") { const q = ch; i++; while (s[i] !== q) { if (s[i] === "\\") i++; i++; } continue; }
+    if (ch === "(" || ch === "[" || ch === "{") { st.push(ch); continue; }
+    if (ch === ")" || ch === "]" || ch === "}") { st.pop(); if (st.length === 0) return i + 1; }
+  }
+  throw new Error("unbalanced brackets");
+}
+function matchDiv(h, i) {
+  let d = 0; const re = /<div\b|<\/div>/g; re.lastIndex = i;
+  for (let m; (m = re.exec(h));) { d += m[0] === "</div>" ? -1 : 1; if (d === 0) return re.lastIndex; }
+  throw new Error("unbalanced div");
+}
+const PURE = "/*#__PURE__*/ ";
+
+function applyOp(T, op, log) {
+  if (op.kind === "custom") { op.fn(T, log); return; }
+  const t = T[op.f];
+  if (op.kind === "rep" || op.kind === "rx") {
+    const [s, e] = regionOf(t, op.region);
+    const seg = t.slice(s, e);
+    let found, out;
+    if (op.kind === "rep") { found = countOf(seg, op.old); out = seg.split(op.old).join(op.neu); }
+    else { const re = new RegExp(op.re.source, op.re.flags.includes("g") ? op.re.flags : op.re.flags + "g"); found = (seg.match(re) || []).length; out = seg.replace(re, op.neu); }
+    const label = op.label || (op.kind === "rep" ? `"${op.old.slice(0, 70)}" -> "${op.neu.slice(0, 50)}"` : op.re.source.slice(0, 70));
+    log.push(`${found === op.n ? "ok  " : "FAIL"} ${op.f.padEnd(6)} x${found}/${op.n}  ${label}${op.region ? "  [region]" : ""}`);
+    if (found !== op.n) throw new Error(`count mismatch in ${op.f}: expected ${op.n}, found ${found} for ${label}`);
+    T[op.f] = t.slice(0, s) + out + t.slice(e);
+    return;
+  }
+  if (op.kind === "jdel") {
+    const [s, e] = regionOf(t, op.region);
+    let seg = t.slice(s, e); const lit = J(op.str); let found = 0;
+    for (let k; (k = seg.indexOf(lit)) >= 0;) {
+      const before = seg[k - 1], after = seg[k + lit.length];
+      if (!((before === "[" || before === ",") && (after === "," || after === "]"))) throw new Error(`jdel: ${lit} is not a whole array entry`);
+      if (after === ",") seg = seg.slice(0, k) + seg.slice(k + lit.length + 1);
+      else if (before === ",") seg = seg.slice(0, k - 1) + seg.slice(k + lit.length);
+      else seg = seg.slice(0, k) + seg.slice(k + lit.length);
+      found++;
+    }
+    log.push(`${found === op.n ? "ok  " : "FAIL"} search x${found}/${op.n}  delete ${lit.slice(0, 70)}`);
+    if (found !== op.n) throw new Error(`jdel count mismatch for ${lit}`);
+    T[op.f] = t.slice(0, s) + seg + t.slice(e);
+    return;
+  }
+  if (op.kind === "cutJs") {
+    const a = t.lastIndexOf(PURE + op.callPrefix, t.indexOf(op.firstAnchor));
+    const bStart = t.lastIndexOf(PURE + op.callPrefix, t.indexOf(op.lastAnchor));
+    if (countOf(t, op.firstAnchor) !== 1 || countOf(t, op.lastAnchor) !== 1) throw new Error(`cutJs anchors must be unique: ${op.label}`);
+    if (!(a > 0 && bStart >= a && t[a - 1] === ",")) throw new Error(`cutJs anchors invalid: ${op.label}`);
+    const b = matchParen(t, t.indexOf("(", bStart + PURE.length));
+    const removed = t.slice(a - 1, b);
+    T.__removedJs = (T.__removedJs || "") + removed;
+    T[op.f] = t.slice(0, a - 1) + t.slice(b);
+    log.push(`ok   page   cut ${removed.length} chars  ${op.label}`);
+    return;
+  }
+  if (op.kind === "cutHtml") {
+    const a = op.startFn(t), bStart = op.endFn(t);
+    if (!(a > 0 && bStart >= a)) throw new Error(`cutHtml anchors invalid: ${op.label}`);
+    const b = matchDiv(t, bStart);
+    T[op.f] = t.slice(0, a) + t.slice(b);
+    log.push(`ok   html   cut ${b - a} chars  ${op.label}`);
+    return;
+  }
+  throw new Error("unknown op " + op.kind);
+}
+
+// ---------- approved content ----------
+const FAQ_REGION = ['className:`framer-135u6u7`', 'className:`framer-tjtgt5`'];
+const MSG_OLD = "It would mean so much to have you beside us as we begin this new chapter together. Join us in Rome for a day filled with love, laughter, beautiful moments, and the people who have shaped our story.";
+const MSG_NEW = "Dr. Maria & Matts joyfully invite you to share in the Holy Baptism of their beloved George on Sunday, 3 January 2027 at St. Thomas Church, Arunapuram, Pala. Please join the family for lunch afterwards at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.";
+const STORY_OLD = "Some stories begin with a grand gesture. Ours began with an ordinary conversation that neither of us wanted to end.";
+const FAMILY_NEW = "George is the beloved son of Dr. Maria & Matts, and the cherished grandson of Mrs. Elizabeth Jojo & Col. Jojo Mathews and Late Mrs. Mini Varghese & Dr. P. D. Varghese.";
+const C1_OLD = "Join us as we exchange our vows surrounded by timeless architecture, peaceful gardens, and the warm Roman sun.";
+const C1_NEW = "Join us as George receives the Sacrament of Holy Baptism, welcomed into the family of faith.";
+const C2_OLD = "Following the ceremony, we invite you to enjoy dinner, music, heartfelt toasts, and an evening of celebration beneath the lights.";
+const C2_NEW = "Following the baptism, please join us for lunch as we celebrate this blessed day together.";
+const S1_OLD = "Arrive, enjoy a welcome drink, and take your seat before the ceremony begins.";
+const S1_NEW = "The Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.";
+const S2_OLD = "Join us as we exchange our vows and begin our next chapter together.";
+const S2_NEW = "Lunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.";
+const Q1_OLD = "When should I RSVP?", Q1_NEW = "What time does the baptism begin?";
+const A1_OLD = "Please confirm your attendance by 15 June 2027. If we have not received your response by this date, we may be unable to reserve your place.";
+const A1_NEW = "The Holy Baptism begins at 11:30 AM at St. Thomas Church, Arunapuram, Pala.";
+const Q2_OLD = "Can I bring a plus one?", Q2_NEW = "Where is the reception?";
+const A2_OLD = "Your invitation will indicate whether a plus one has been reserved for you. Please include their name when completing the RSVP form.";
+const A2_NEW = "The Reception & Lunch begins at 12:45 PM at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.";
+const DESC_OLD = "An elegant wedding website with engraved illustrations, subtle animations, ceremony details, schedule, FAQ, and a customizable RSVP form.";
+const DESC_NEW = "Dr. Maria & Matts invite you to the Holy Baptism of George on Sunday, 3 January 2027 at St. Thomas Church, Arunapuram, Pala.";
+const TITLE_NEW = "The Holy Baptism of George";
+const H4 = ['"h4":[', "]"], H2 = ['"h2":[', "]"], H5 = ['"h5":[', "]"], P = ['"p":[', "]"];
+const tick = (s) => "`" + s + "`";
+
+const STEPS = {
+  1: { title: "Remove schedule items 3-7 and FAQ items 3-10", ops: [
+    cutJs("className:`framer-dppvpa`", "className:`framer-8tnlhl`", "c(`div`", "schedule items 3-7 (page)"),
+    cutJs("uGe95M7kl:`Are children invited?`", "uGe95M7kl:`Is parking available?`", "l(A,{breakpoint:w", "FAQ instances 3-10 (page)"),
+    custom("page keeps exactly 2 schedule items and 2 FAQ instances", (T, log) => {
+      const p = T.page;
+      const ok = !p.includes("`Aperitivo`") && !p.includes("`Farewell`") && p.includes("`Guest Arrival`") && p.includes("className:`framer-vu9sru`") && (p.match(/uGe95M7kl:`/g) || []).length === 2;
+      log.push(`${ok ? "ok  " : "FAIL"} page   2 schedule items + 2 FAQ instances remain`); if (!ok) throw new Error("page structure check failed");
+    }),
+    cutHtml((h) => { const i = h.indexOf('<div class="framer-dppvpa"'); return countOf(h, '<div class="framer-dppvpa"') === 1 && h.slice(i - 6, i) === "</div>" ? i : -1; },
+      (h) => countOf(h, '<div class="framer-8tnlhl"') === 1 ? h.indexOf('<div class="framer-8tnlhl"') : -1, "schedule items 3-7 (html)"),
+    cutHtml((h) => h.lastIndexOf('<div class="ssr-variant">', h.indexOf(">Are children invited?<")),
+      (h) => h.lastIndexOf('<div class="ssr-variant">', h.indexOf(">Is parking available?<")), "FAQ wrappers 3-10 (html)"),
+    custom("html keeps exactly 2 schedule items and 2 FAQ wrappers", (T, log) => {
+      const h = T.html;
+      const ok = !h.includes(">Aperitivo<") && !h.includes(">Farewell<") && !h.includes(">Is parking available?<") && !h.includes(">Are children invited?<") && h.includes(">Can I bring a plus one?<") && h.includes(">Guest Arrival<");
+      log.push(`${ok ? "ok  " : "FAIL"} html   removed nodes gone, kept nodes present`); if (!ok) throw new Error("html structure check failed");
+    }),
+    custom("search: drop strings that only existed in the removed entries", (T, log) => {
+      const strs = new Set([...T.__removedJs.matchAll(/(?:children|uGe95M7kl|KlqxaNTDe):`([^`]+)`/g)].map((m) => m[1]));
+      let n = 0;
+      for (const s of strs) {
+        if (T.page.includes("`" + s + "`")) continue; // still used elsewhere
+        const lit = J(s); if (!T.search.includes(lit)) continue;
+        applyOp(T, jdel(s, countOf(T.search, lit)), log); n++;
+      }
+      log.push(`ok   search removed ${n} strings of hidden entries`);
+      if (n !== 31) throw new Error(`expected 31 search strings (5 schedule items x 3 + 8 FAQ x 2), got ${n}`);
+    }),
+  ] },
+
+  2: { title: "Navigation label and M3 monogram", ops: [
+    rep("nav", "children:`our story`", "children:`our family`", 2),
+    rep("html", ">our story<", ">our family<", 2),
+    rep("search", J("our story"), J("our family"), 1),
+    rep("nav", "QTM4KHL8i:`C`,style:{width:`100%`},width:`100%`,Y2sDvEbzH:`O`", "QTM4KHL8i:``,style:{width:`100%`},width:`100%`,Y2sDvEbzH:``", 1),
+    custom("M3: centred slot uses the monogram letter preset (nav)", (T, log) => {
+      const amp = "children:`&`})}),className:`framer-1lkw8dk`";
+      if (countOf(T.nav, amp) !== 1) throw new Error("Letters & literal not unique");
+      const k = T.nav.indexOf(amp);
+      const pre = 'l(g.p,{className:`framer-styles-preset-12rdmci`,"data-styles-preset":`SamHtlHSL`';
+      const j = T.nav.lastIndexOf(pre, k);
+      if (!(j > 0 && k - j < 400)) throw new Error("M3 preset anchor not found next to the & slot");
+      T.nav = T.nav.slice(0, j) + 'l(g.h3,{className:`framer-styles-preset-194cf46`,"data-styles-preset":`QkoqPr4eB`' + T.nav.slice(j + pre.length, k) + "children:`G`})}),className:`framer-1lkw8dk`" + T.nav.slice(k + amp.length);
+      log.push("ok   nav    x1/1  centred slot: p/12rdmci/SamHtlHSL '&' -> h3/194cf46/QkoqPr4eB 'G'");
+    }),
+    custom("monogram snapshot copies (html)", (T, log) => {
+      let n = 0, ok = true;
+      T.html = T.html.replace(/(<div class="framer-0SFJA [^"]*"[^>]*>)([\s\S]*?)(<\/div><\/div><\/div>)/g, (m, a, body, z) => {
+        n++;
+        const c1 = countOf(body, 'dir="auto">C</h3>'), c2 = countOf(body, 'dir="auto">O</h3>');
+        const re = /<p class="framer-text framer-styles-preset-12rdmci" data-styles-preset="SamHtlHSL"([^>]*)>&amp;<\/p>/g;
+        const c3 = (body.match(re) || []).length;
+        if (c1 !== 1 || c2 !== 1 || c3 !== 1) ok = false;
+        return a + body.replace('dir="auto">C</h3>', 'dir="auto"></h3>').replace('dir="auto">O</h3>', 'dir="auto"></h3>')
+          .replace(re, '<h3 class="framer-text framer-styles-preset-194cf46" data-styles-preset="QkoqPr4eB"$1>G</h3>') + z;
+      });
+      log.push(`${ok && n === 2 ? "ok  " : "FAIL"} html   x${n}/2  monogram blocks: C,O emptied; & -> G in letter preset`);
+      if (!ok || n !== 2) throw new Error("monogram html check failed");
+    }),
+    rep("search", '"h3":["C","O"]', '"h3":["G"]', 1),
+    jdel("&", 1, P),
+  ] },
+
+  3: { title: "Hero content and counter", ops: [
+    rep("page", "children:`the weeding ceremony of`", "children:`the holy baptism of`", 1),
+    rep("html", ">the weeding ceremony of<", ">the holy baptism of<", 1),
+    rep("page", "l(Ln,{bbbuTblhc:`Oliver`,cJ84uTV9l:`Charlotte`,", "l(Ln,{bbbuTblhc:``,cJ84uTV9l:`George`,", 1),
+    rep("page", "children:`&`})}),className:`framer-1l4szhr`", "children:``})}),className:`framer-1l4szhr`", 1),
+    { ...rep("html", split("Charlotte"), split("George"), 1, ['class="framer-k4W48 ', "framer-1gijzdp-container"]), label: "hero name split Charlotte -> George" },
+    { ...rep("html", split("Oliver"), EMPTY_WORD, 1, ['class="framer-k4W48 ', "framer-1gijzdp-container"]), label: "hero name 2 split Oliver -> empty nowrap span" },
+    rep("html", ">&amp;</h2>", "></h2>", 1, ['class="framer-k4W48 ', "framer-1gijzdp-container"]),
+    rep("page", "children:`rome`", "children:`sunday`", 3),
+    rep("html", ">rome<", ">sunday<", 3),
+    rep("page", "children:`Aug`", "children:`jan`", 1),
+    rep("html", ">Aug<", ">jan<", 1),
+    rep("page", "end:`21`", "end:`3`", 1),
+    rep("page", "value:`21`", "value:`3`", 1),
+    rep("html", 'user-select:none">21</span>', 'user-select:none">3</span>', 2),
+    rep("page", "children:`italy`", "children:`pala`", 3),
+    rep("html", ">italy<", ">pala<", 3),
+    jdel("&", 1, H2),
+    rep("search", J("Charlotte"), J("George"), 1, H2),
+    jdel("Oliver", 1, H2),
+    rep("search", J("the weeding ceremony of"), J("the holy baptism of"), 1),
+    rep("search", J("rome"), J("sunday"), 1),
+    rep("search", J("Aug"), J("jan"), 1),
+    rep("search", J("211"), J("31"), 1),
+    rep("search", J("italy"), J("pala"), 1),
+  ] },
+
+  4: { title: "Invitation message", ops: [
+    rep("page", tick("Together with our families we invite you to celebrate our wedding day"), tick("With grateful hearts, we invite you to celebrate the Holy Baptism of George"), 1),
+    heading("Together with our families we invite you to celebrate our wedding day", "With grateful hearts, we invite you to celebrate the Holy Baptism of George"),
+    rep("page", tick(MSG_OLD), tick(MSG_NEW), 1),
+    rep("html", ">" + escHtml(MSG_OLD) + "<", ">" + escHtml(MSG_NEW) + "<", 1),
+    rep("search", J("Together with our families we invite you to celebrate our wedding day"), J("With grateful hearts, we invite you to celebrate the Holy Baptism of George"), 1),
+    rep("search", J(MSG_OLD), J(MSG_NEW), 1),
+  ] },
+
+  5: { title: "Our Family section", ops: [
+    rep("page", "children:`Our Story`", "children:`Our Family`", 1),
+    rep("html", ">Our Story<", ">Our Family<", 1),
+    rep("page", tick("A beautiful beginning to our forever"), tick("Surrounded by love and blessings"), 1),
+    heading("A beautiful beginning to our forever", "Surrounded by love and blessings"),
+    rep("page", tick(STORY_OLD), tick(FAMILY_NEW), 1),
+    rep("html", ">" + escHtml(STORY_OLD) + "<", ">" + escHtml(FAMILY_NEW) + "<", 1),
+    rep("search", J("Our Story"), J("Our Family"), 1),
+    rep("search", J("A beautiful beginning to our forever"), J("Surrounded by love and blessings"), 1),
+    rep("search", J(STORY_OLD), J(FAMILY_NEW), 1),
+  ] },
+
+  6: { title: "Baptism cards and non-navigating map buttons", ops: [
+    rep("page", "children:`The Wedding`", "children:`The Baptism`", 1),
+    rep("html", ">The Wedding<", ">The Baptism<", 1),
+    rep("page", tick("A celebration in the heart of Rome"), tick("A celebration of faith in Pala"), 1),
+    heading("A celebration in the heart of Rome", "A celebration of faith in Pala"),
+    rep("page", "children:`Ceremony`})}),className:`framer-pgi8jq`", "children:`Holy Baptism`})}),className:`framer-pgi8jq`", 1),
+    rep("html", ">Ceremony</p>", ">Holy Baptism</p>", 1),
+    rep("page", "children:`Villa Aurelia`", "children:`St. Thomas Church`", 1),
+    rep("html", ">Villa Aurelia</h4>", ">St. Thomas Church</h4>", 1),
+    rep("page", tick(C1_OLD), tick(C1_NEW), 1),
+    rep("html", ">" + C1_OLD + "<", ">" + C1_NEW + "<", 1),
+    rep("page", "children:`4.00 pm`", "children:`11:30 AM`", 3),
+    rep("html", ">4.00 pm<", ">11:30 AM<", 2),
+    rep("page", "children:`Largo di Porta San Pancrazio, Rome, Italy`", "children:`Arunapuram, Pala`", 1),
+    rep("html", ">Largo di Porta San Pancrazio, Rome, Italy<", ">Arunapuram, Pala<", 1),
+    rep("page", "children:`Reception`})}),className:`framer-1y3yu8m`", "children:`Reception & Lunch`})}),className:`framer-1y3yu8m`", 1),
+    rep("html", ">Reception</p>", ">Reception &amp; Lunch</p>", 1),
+    rep("page", "children:`The Garden Terrace`", "children:`Elite Hall`", 1),
+    rep("html", ">The Garden Terrace<", ">Elite Hall<", 1),
+    rep("page", tick(C2_OLD), tick(C2_NEW), 1),
+    rep("html", ">" + C2_OLD + "<", ">" + C2_NEW + "<", 1),
+    rep("page", "children:`5.30 pm`", "children:`12:45 PM`", 3),
+    rep("html", ">5.30 pm<", ">12:45 PM<", 2),
+    rep("page", "children:`Villa Aurelia, Rome, Italy`", "children:`Sunstar Convention Centre, Arunapuram, Pala`", 1),
+    rep("html", ">Villa Aurelia, Rome, Italy<", ">Sunstar Convention Centre, Arunapuram, Pala<", 1),
+    // Map buttons: remove only the destination. Framer's Link returns no href/target/onClick when href is empty,
+    // so the styled <a> stays exactly as it is but does not navigate.
+    rep("page", "l(ie,{href:`https://www.google.com/maps`,motionChild:!0,", "l(ie,{motionChild:!0,", 2),
+    rep("html", ' href="https://www.google.com/maps" target="_blank" rel>View on Map</a>', ">View on Map</a>", 2),
+    rep("search", J("The Wedding"), J("The Baptism"), 1),
+    rep("search", J("A celebration in the heart of Rome"), J("A celebration of faith in Pala"), 1),
+    rep("search", J("Ceremony"), J("Holy Baptism"), 1, P),
+    rep("search", J("Villa Aurelia"), J("St. Thomas Church"), 1, H4),
+    rep("search", J("4.00 pm"), J("11:30 AM"), 1, H4),
+    rep("search", J("The Garden Terrace"), J("Elite Hall"), 1, H4),
+    rep("search", J("5.30 pm"), J("12:45 PM"), 1, H4),
+    rep("search", J(C1_OLD), J(C1_NEW), 1),
+    rep("search", J("Largo di Porta San Pancrazio, Rome, Italy"), J("Arunapuram, Pala"), 1),
+    rep("search", J("Reception"), J("Reception & Lunch"), 1, P),
+    rep("search", J(C2_OLD), J(C2_NEW), 1),
+    rep("search", J("Villa Aurelia, Rome, Italy"), J("Sunstar Convention Centre, Arunapuram, Pala"), 1),
+  ] },
+
+  7: { title: "Schedule entries 1-2", ops: [
+    rep("page", tick("Our Wedding Day"), tick("George’s Baptism Day"), 1),
+    heading("Our Wedding Day", "George’s Baptism Day"),
+    rep("page", "children:`3:30 PM`", "children:`11:30 AM`", 1),
+    rep("html", ">3:30 PM<", ">11:30 AM<", 1),
+    rep("page", "children:`Guest Arrival`", "children:`Holy Baptism`", 1),
+    rep("html", ">Guest Arrival<", ">Holy Baptism<", 1),
+    rep("page", tick(S1_OLD), tick(S1_NEW), 1),
+    rep("html", ">" + S1_OLD + "<", ">" + S1_NEW + "<", 1),
+    rep("page", "children:`4:00 PM`", "children:`12:45 PM`", 1),
+    rep("html", ">4:00 PM<", ">12:45 PM<", 1),
+    rep("page", "children:`Ceremony`})}),className:`framer-1by9wxf`", "children:`Reception & Lunch`})}),className:`framer-1by9wxf`", 1),
+    rep("html", ">Ceremony</h4>", ">Reception &amp; Lunch</h4>", 1),
+    rep("page", tick(S2_OLD), tick(S2_NEW), 1),
+    rep("html", ">" + S2_OLD + "<", ">" + S2_NEW + "<", 1),
+    rep("search", J("Our Wedding Day"), J("George’s Baptism Day"), 1),
+    rep("search", J("Guest Arrival"), J("Holy Baptism"), 1, H4),
+    rep("search", J("Ceremony"), J("Reception & Lunch"), 1, H4),
+    rep("search", J("3:30 PM"), J("11:30 AM"), 1, P),
+    rep("search", J(S1_OLD), J(S1_NEW), 1),
+    rep("search", J("4:00 PM"), J("12:45 PM"), 1, P),
+    rep("search", J(S2_OLD), J(S2_NEW), 1),
+  ] },
+
+  8: { title: "The two FAQ entries", ops: [
+    rep("page", "id:`jKrFVjr7u`,KlqxaNTDe:" + tick(A1_OLD), "id:`jKrFVjr7u`,KlqxaNTDe:" + tick(A1_NEW), 1),
+    rep("page", "uGe95M7kl:" + tick(Q1_OLD), "uGe95M7kl:" + tick(Q1_NEW), 1, FAQ_REGION),
+    rep("page", "id:`pFcZMdf7H`,KlqxaNTDe:" + tick(A2_OLD), "id:`pFcZMdf7H`,KlqxaNTDe:" + tick(A2_NEW), 1),
+    rep("page", "uGe95M7kl:" + tick(Q2_OLD), "uGe95M7kl:" + tick(Q2_NEW), 1, FAQ_REGION),
+    rep("html", ">" + Q1_OLD + "</h5>", ">" + Q1_NEW + "</h5>", 1),
+    rep("html", ">" + A1_OLD + "</p>", ">" + A1_NEW + "</p>", 1),
+    rep("html", ">" + Q2_OLD + "</h5>", ">" + Q2_NEW + "</h5>", 1),
+    rep("html", ">" + A2_OLD + "</p>", ">" + escHtml(A2_NEW) + "</p>", 1),
+    rep("search", J(Q1_OLD), J(Q1_NEW), 1, H5),
+    rep("search", J(A1_OLD), J(A1_NEW), 1, P),
+    rep("search", J(Q2_OLD), J(Q2_NEW), 1, H5),
+    rep("search", J(A2_OLD), J(A2_NEW), 1, P),
+  ] },
+
+  9: { title: "Footer", ops: [
+    rep("page", "children:`Charlotte`", "children:`George`", 2, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    rep("page", "children:`Oliver`", "children:``", 2, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    rep("page", "children:`&`", "children:``", 1, ['"data-framer-name":`Names`,children:[', "className:`framer-ru7es1`"]),
+    { ...rep("html", split("Charlotte"), split("George"), 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"']), label: "footer split Charlotte -> George" },
+    { ...rep("html", split("Oliver"), EMPTY_WORD, 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"']), label: "footer split Oliver -> empty nowrap span" },
+    rx("html", /(class="framer-jv8uhp"[^>]*><h2[^>]*>)&amp;(<\/h2>)/g, "$1$2", 2, ['class="framer-186a01u"', 'class="framer-1ib0qp9"'], "footer & -> empty"),
+    rep("page", "children:`Largo di Porta San Pancrazio, Rome, Italy.`", "children:`St. Thomas Church, Arunapuram, Pala.`", 1),
+    rep("html", ">Largo di Porta San Pancrazio, Rome, Italy.<", ">St. Thomas Church, Arunapuram, Pala.<", 1),
+    rep("page", "children:`27 august, 2027`", "children:`3 january, 2027`", 1),
+    rep("html", ">27 august, 2027<", ">3 january, 2027<", 1),
+    rep("search", J("Largo di Porta San Pancrazio, Rome, Italy."), J("St. Thomas Church, Arunapuram, Pala."), 1),
+    rep("search", J("27 august, 2027"), J("3 january, 2027"), 1),
+  ] },
+
+  10: { title: "Metadata and flower accessibility label", ops: [
+    rep("html", "<title>Amorette</title>", `<title>${TITLE_NEW}</title>`, 1),
+    rep("html", 'content="Amorette"', `content="${TITLE_NEW}"`, 2),
+    rep("html", `content="${DESC_OLD}"`, `content="${escHtml(DESC_NEW)}"`, 3),
+    rep("shared", "title:`Amorette`", "title:" + tick(TITLE_NEW), 1),
+    rep("shared", "description:" + tick(DESC_OLD), "description:" + tick(DESC_NEW), 1),
+    rep("shared", '"aria-label":B?`Catch bouquet`', '"aria-label":B?`Catch a flower`', 1),
+    rep("html", 'aria-label="Catch bouquet"', 'aria-label="Catch a flower"', 7),
+    rep("search", '"title":"Amorette"', '"title":' + J(TITLE_NEW), 1),
+    rep("search", '"description":' + J(DESC_OLD), '"description":' + J(DESC_NEW), 1),
+  ] },
+};
+
+// ---------- run ----------
+const step = Number(process.argv[2]);
+const dry = process.argv.includes("--dry-run");
+if (!STEPS[step]) { console.error("usage: node baseline-tools/apply-content.mjs <1-10> [--dry-run]"); process.exit(2); }
+const T = {}; for (const [k, f] of Object.entries(FILES)) T[k] = fs.readFileSync(path.join(root, f), "utf8");
+const before = { ...T };
+const log = [];
+console.log(`Step ${step}: ${STEPS[step].title}${dry ? "  (DRY RUN)" : ""}`);
+try {
+  for (const op of STEPS[step].ops) applyOp(T, op, log);
+  // post-checks on the in-memory result
+  JSON.parse(T.search); log.push("ok   search parses as JSON");
+  const divBal = (h) => countOf(h, "<div") - countOf(h, "</div>");
+  if (divBal(T.html) !== divBal(before.html)) throw new Error("html <div> balance changed"); log.push("ok   html <div> balance unchanged");
+  if (T.html.includes("�") || T.page.includes("�")) throw new Error("replacement character found (encoding problem)");
+  for (const k of ["page", "nav", "shared"]) {
+    if (T[k] === before[k]) continue;
+    const tmp = path.join(root, "baseline-tools", `.check-${k}.mjs`);
+    fs.writeFileSync(tmp, T[k]);
+    try { execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" }); log.push(`ok   ${k} passes node --check`); }
+    finally { fs.unlinkSync(tmp); }
+  }
+} catch (e) {
+  console.log(log.join("\n"));
+  console.log(`\nABORTED: ${e.message}\nNo files were written.`);
+  process.exit(1);
+}
+console.log(log.join("\n"));
+const changed = Object.keys(FILES).filter((k) => T[k] !== before[k]);
+console.log(`\nFiles ${dry ? "that would change" : "changed"}: ${changed.map((k) => FILES[k]).join(", ") || "(none)"}`);
+if (!dry) for (const k of changed) fs.writeFileSync(path.join(root, FILES[k]), T[k], "utf8");
+console.log(dry ? "Dry run: nothing written." : "Written.");
