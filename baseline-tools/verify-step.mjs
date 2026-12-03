@@ -15,7 +15,7 @@ const prof = fs.mkdtempSync(path.join(os.tmpdir(), "vs-"));
 const proc = spawn(edge, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let wsUrl;
-for (let i = 0; i < 60 && !wsUrl; i++) { try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((x) => x.type === "page")?.webSocketDebuggerUrl; } catch {} if (!wsUrl) await sleep(200); }
+for (let i = 0; i < 150 && !wsUrl; i++) { try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((x) => x.type === "page")?.webSocketDebuggerUrl; } catch {} if (!wsUrl) await sleep(200); }
 const ws = new WebSocket(wsUrl); await new Promise((r) => ws.addEventListener("open", r));
 let id = 0; const pend = new Map(); const logs = [];
 const KNOWN = [/framer\.com\/edit\?framerSiteId/, /favicon\.ico/]; // 404s present in the untouched baseline
@@ -57,6 +57,7 @@ const SNAP = `(()=>{
     footer:{names:shown('.framer-186a01u h2,.framer-jv8uhp h2,.framer-ru7es1 h2').map(txt),address:txt(one('.framer-1ib0qp9')),date:txt(one('.framer-wbl8pu'))},
     maps,
     flowerLabels:[...new Set([...document.querySelectorAll('[aria-label]')].map(e=>e.getAttribute('aria-label')).filter(l=>/catch/i.test(l)))],
+    splitHeadings:shown('h2').filter(h=>h.querySelector('span[style*="white-space"]')||h.querySelector('span span')).map(h=>{const sp=[...h.querySelectorAll('span span')].filter(x=>x.textContent.length===1);const left=sp.filter(x=>+getComputedStyle(x).opacity<0.99||!['none','blur(0px)'].includes(getComputedStyle(x).filter)).length;return txt(h).slice(0,40)+' letters='+sp.length+' unrevealed='+left}),
     overflowX:document.documentElement.scrollWidth-innerWidth,
     docH:document.documentElement.scrollHeight
   }})()`;
