@@ -1,0 +1,342 @@
+{
+  "desktop": {
+    "heroLetters": {
+      "text": "George",
+      "letters": 6,
+      "firstDoneAtMs": 2796,
+      "progression": "0→1→3→4→6"
+    },
+    "counter": {
+      "sequence": "1→3"
+    },
+    "heroCentre": {
+      "nameInkCx": 257.9,
+      "blockCx": 257.9,
+      "blockH": 65
+    },
+    "date": "SUNDAY JAN 3 2027 PALA",
+    "monogram": {
+      "text": "G",
+      "tag": "H3",
+      "preset": "QkoqPr4eB",
+      "inkCx": 720,
+      "viewCx": 720,
+      "boxH": 45,
+      "fontSize": "56px"
+    },
+    "navLabels": [
+      "our family",
+      "ceremony",
+      "schedule",
+      "questions"
+    ],
+    "schedule": [
+      {
+        "text": "11:30 AM Holy Baptism The Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      },
+      {
+        "text": "12:45 PM Reception & Lunch Lunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      }
+    ],
+    "faq": [
+      "What time does the baptism begin? | 60 -> 118 (Opened) -> 60 (undefined)",
+      "Where is the reception? | 60 -> 146 (Opened) -> 60 (undefined)"
+    ],
+    "maps": [
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      },
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      }
+    ],
+    "flowers": {
+      "fallingAnimations": 14,
+      "catches": [
+        {
+          "how": "mouse",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Enter",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Space",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        }
+      ],
+      "after3s": "{\"weddingFlowerFall:running\":7,\"weddingFlowerRotate:running\":7}"
+    },
+    "footer": {
+      "name": "George",
+      "nameInkCx": 720,
+      "viewCx": 720,
+      "address": "ST. THOMAS CHURCH, ARUNAPURAM, PALA.",
+      "date": "3 JANUARY, 2027",
+      "visibleAmpersand": "",
+      "visibleName2": ""
+    },
+    "overflowX": 0,
+    "logs": []
+  },
+  "tablet": {
+    "heroLetters": {
+      "text": "George",
+      "letters": 6,
+      "firstDoneAtMs": 2720,
+      "progression": "0→1→3→4→6"
+    },
+    "counter": {
+      "sequence": "1→3"
+    },
+    "heroCentre": {
+      "nameInkCx": 512,
+      "blockCx": 512,
+      "blockH": 58
+    },
+    "date": "SUNDAY JAN 3 2027 PALA",
+    "monogram": {
+      "text": "G",
+      "tag": "H3",
+      "preset": "QkoqPr4eB",
+      "inkCx": 512,
+      "viewCx": 512,
+      "boxH": 38,
+      "fontSize": "48px"
+    },
+    "navLabels": [
+      "our family",
+      "ceremony",
+      "schedule",
+      "questions"
+    ],
+    "schedule": [
+      {
+        "text": "11:30 AM Holy Baptism The Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      },
+      {
+        "text": "12:45 PM Reception & Lunch Lunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      }
+    ],
+    "faq": [
+      "What time does the baptism begin? | 56 -> 114 (Opened) -> 56 (undefined)",
+      "Where is the reception? | 56 -> 141 (Opened) -> 56 (undefined)"
+    ],
+    "maps": [
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      },
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      }
+    ],
+    "flowers": {
+      "fallingAnimations": 14,
+      "catches": [
+        {
+          "how": "mouse",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Enter",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Space",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        }
+      ],
+      "after3s": "{\"weddingFlowerFall:running\":7,\"weddingFlowerRotate:running\":7}"
+    },
+    "footer": {
+      "name": "George",
+      "nameInkCx": 512,
+      "viewCx": 512,
+      "address": "ST. THOMAS CHURCH, ARUNAPURAM, PALA.",
+      "date": "3 JANUARY, 2027",
+      "visibleAmpersand": "",
+      "visibleName2": ""
+    },
+    "overflowX": 0,
+    "logs": []
+  },
+  "mobile": {
+    "heroLetters": {
+      "text": "George",
+      "letters": 6,
+      "firstDoneAtMs": 2768,
+      "progression": "0→2→3→5→6"
+    },
+    "counter": {
+      "sequence": "3"
+    },
+    "heroCentre": {
+      "nameInkCx": 195,
+      "blockCx": 195,
+      "blockH": 50
+    },
+    "date": "SUNDAY JAN 3 2027 PALA",
+    "monogram": {
+      "text": "G",
+      "tag": "H3",
+      "preset": "QkoqPr4eB",
+      "inkCx": 195,
+      "viewCx": 195,
+      "boxH": 32,
+      "fontSize": "40px"
+    },
+    "mobileMenu": {
+      "labels": [
+        "our family",
+        "ceremony",
+        "schedule",
+        "questions"
+      ],
+      "hrefs": [
+        "./?ia=mobile-1796356114536#story",
+        "./?ia=mobile-1796356114536#ceremony",
+        "./?ia=mobile-1796356114536#schedule",
+        "./?ia=mobile-1796356114536#faq"
+      ],
+      "afterScheduleClick": {
+        "scrollY": 3894,
+        "scheduleTop": 0
+      },
+      "reloaded": false
+    },
+    "schedule": [
+      {
+        "text": "11:30 AM Holy Baptism The Sacrament of Holy Baptism at St. Thomas Church, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      },
+      {
+        "text": "12:45 PM Reception & Lunch Lunch with family and friends at Elite Hall, Sunstar Convention Centre, Arunapuram, Pala.",
+        "opacity": "1.00/1.00/1.00"
+      }
+    ],
+    "faq": [
+      "What time does the baptism begin? | 51 -> 137 (Opened) -> 51 (undefined)",
+      "Where is the reception? | 51 -> 164 (Opened) -> 51 (undefined)"
+    ],
+    "maps": [
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      },
+      {
+        "href": null,
+        "target": null,
+        "cursor": "pointer",
+        "w": 109,
+        "h": 17,
+        "color": "rgb(45, 41, 38)",
+        "navigated": false,
+        "windowOpened": false
+      }
+    ],
+    "flowers": {
+      "fallingAnimations": 14,
+      "catches": [
+        {
+          "how": "mouse",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Enter",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        },
+        {
+          "how": "Space",
+          "label": "Catch a flower",
+          "focusable": true,
+          "caughtAnimsBefore": 0,
+          "caughtAnimsAfter": 1,
+          "caught": true
+        }
+      ],
+      "after3s": "{\"weddingFlowerFall:running\":7,\"weddingFlowerRotate:running\":7}"
+    },
+    "footer": {
+      "name": "George",
+      "nameInkCx": 195,
+      "viewCx": 195,
+      "address": "ST. THOMAS CHURCH, ARUNAPURAM, PALA.",
+      "date": "3 JANUARY, 2027",
+      "visibleAmpersand": "",
+      "visibleName2": ""
+    },
+    "overflowX": 0,
+    "logs": []
+  }
+}

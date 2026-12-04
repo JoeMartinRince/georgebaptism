@@ -42,6 +42,29 @@ const jdel = (str, n = 1, region) => ({ kind: "jdel", f: "search", str, n, regio
 const cutJs = (firstAnchor, lastAnchor, callPrefix, label) => ({ kind: "cutJs", f: "page", firstAnchor, lastAnchor, callPrefix, label });
 const cutHtml = (startFn, endFn, label) => ({ kind: "cutHtml", f: "html", startFn, endFn, label });
 const custom = (label, fn) => ({ kind: "custom", label, fn });
+// cutExpr: remove `startStr` + the rest of the call it opens (bracket-matched), located as the last
+// occurrence of startStr before a unique anchor. Used for conditional/child expressions in the nav module.
+const cutExpr = (f, startStr, anchor, label) => custom(label, (T, log) => {
+  const t = T[f];
+  if (countOf(t, anchor) !== 1) throw new Error(`cutExpr anchor must be unique: ${label}`);
+  const s = t.lastIndexOf(startStr, t.indexOf(anchor));
+  if (s < 0 || countOf(t, startStr) !== 1) throw new Error(`cutExpr start must occur exactly once: ${label}`);
+  const e = matchParen(t, t.lastIndexOf("(", s + startStr.length));
+  const ai = t.indexOf(anchor); // the cut must contain the anchor, or end immediately before it (same parent call)
+  if (!(e > ai || (ai - e >= 0 && ai - e <= 20))) throw new Error(`cutExpr range is not next to the anchor: ${label}`);
+  T[f] = t.slice(0, s) + t.slice(e);
+  log.push(`ok   ${f.padEnd(6)} cut ${e - s} chars  ${label}`);
+});
+// cutTag: remove one whole html element (any tag) that starts with a unique opening string.
+const cutTag = (tag, open, label) => custom(label, (T, log) => {
+  const h = T.html;
+  if (countOf(h, open) !== 1) throw new Error(`cutTag opening must be unique: ${label}`);
+  const a = h.indexOf(open); let d = 0; const re = new RegExp("<" + tag + "(?=[ >])|</" + tag + ">", "g"); re.lastIndex = a; let b = -1;
+  for (let m; (m = re.exec(h));) { d += m[0].startsWith("</") ? -1 : 1; if (d === 0) { b = re.lastIndex; break; } }
+  if (b < 0) throw new Error(`cutTag unbalanced: ${label}`);
+  T.html = h.slice(0, a) + h.slice(b);
+  log.push(`ok   html   cut ${b - a} chars  ${label}`);
+});
 
 function regionOf(text, region) {
   if (!region) return [0, text.length];
@@ -98,7 +121,7 @@ function applyOp(T, op, log) {
     const [s, e] = regionOf(t, op.region);
     let seg = t.slice(s, e); const lit = J(op.str); let found = 0;
     for (let k; (k = seg.indexOf(lit)) >= 0;) {
-      const before = seg[k - 1], after = seg[k + lit.length];
+      const before = seg[k - 1], after = seg[k + lit.length] ?? (op.region && op.region[1] === "]" ? "]" : undefined); // region ends at the array's "]"
       if (!((before === "[" || before === ",") && (after === "," || after === "]"))) throw new Error(`jdel: ${lit} is not a whole array entry`);
       if (after === ",") seg = seg.slice(0, k) + seg.slice(k + lit.length + 1);
       else if (before === ",") seg = seg.slice(0, k - 1) + seg.slice(k + lit.length);
@@ -378,6 +401,40 @@ const STEPS = {
     rep("html", 'aria-label="Catch bouquet"', 'aria-label="Catch a flower"', 7),
     rep("search", '"title":"Amorette"', '"title":' + J(TITLE_NEW), 1),
     rep("search", '"description":' + J(DESC_OLD), '"description":' + J(DESC_NEW), 1),
+  ] },
+
+  11: { title: "Remove unused gallery (Our Family photo collage) and RSVP sections", ops: [
+    // Page module: the collage is the last child of the Story section; the RSVP section is a sibling of the Footer.
+    cutJs("\"data-framer-name\":`Story Images`", "\"data-framer-name\":`Story Images`", "c(`div`", "Story Images collage (id images)"),
+    cutJs("\"data-framer-name\":`RSVP`,id:Fe", "\"data-framer-name\":`RSVP`,id:Fe", "c(h.section", "RSVP section (id rsvp, form, title)"),
+    // Navigation: sticky bottom RSVP button (desktop/tablet) and the mobile header rsvp link.
+    cutExpr("nav", ",w(h!==!1)&&" + PURE + "l(Rn,", "className:b(`framer-sp0s0o`", "sticky bottom RSVP button (framer-sp0s0o)"),
+    cutExpr("nav", ",children:" + PURE + "l(M,{href:{hash:`:Q4VJ7vhbL`", "className:`framer-w09ev`", "mobile header rsvp link (slot kept empty so the G stays centred)"),
+    // HTML snapshot: the matching SSR elements.
+    cutHtml((h) => h.indexOf('<div class="framer-1maaxam" data-framer-name="Story Images" id="images">'), (h) => h.indexOf('<div class="framer-1maaxam" data-framer-name="Story Images" id="images">'), "SSR Story Images collage"),
+    cutTag("section", '<section class="framer-1rywi6a" data-framer-name="RSVP" id="rsvp">', "SSR RSVP section"),
+    cutHtml((h) => h.indexOf('<div class="framer-sp0s0o hidden-10vvk7w" data-framer-name="RSVP"'), (h) => h.indexOf('<div class="framer-sp0s0o hidden-10vvk7w" data-framer-name="RSVP"'), "SSR sticky RSVP button"),
+    rep("html", '<!--$--><a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea" href="./">rsvp</a><!--/$--></p></div></div></div></div></div><style', '</p></div></div></div></div></div><style', 1),
+    // Collage image paths added in the image phase: restore the copier map to the template's own files (no longer rendered).
+    rep("html", "assets/framerusercontent.com/images/church-story.", "assets/framerusercontent.com/images/JTp0WFz7UdctC8dZzp2pVZJZQ.", 3),
+    rep("html", "assets/framerusercontent.com/images/george-story-portrait.", "assets/framerusercontent.com/images/E5zYfkAueBi58JKCgwZ7nLqd44.", 2),
+    rep("html", "assets/framerusercontent.com/images/george-story-full.", "assets/framerusercontent.com/images/hOogA1HdEM1KiE5kkH3xJp84BFg.", 2),
+    rep("html", "assets/framerusercontent.com/images/hall-story.", "assets/framerusercontent.com/images/Q9wOGVh6ZdEf3Sy0aCbRF6FsSQ.", 3),
+    // Search index: RSVP text only.
+    jdel("Will you be joining us?", 1, H2),
+    ...["rsvp", "Confirm Attendance", "full Name*", "email*", "phone", "Will You Be Attending?*", "Number of Guests*", "Dietary Requirements", "Additional Message", "Submit", "Enable JavaScript to submit this form.", "RSVP"].map((s) => jdel(s, 1, P)),
+    custom("no references to the removed sections remain", (T, log) => {
+      const left = [["page", "`Story Images`"], ["page", "className:`framer-1rywi6a`"], ["nav", "Q4VJ7vhbL"], ["nav", "framer-sp0s0o`,`hidden"], ["html", 'id="rsvp"'], ["html", 'id="images"'], ["html", 'id="rsvp-title"'], ["html", "framer-sp0s0o hidden-10vvk7w"], ["html", ">rsvp<"], ["html", "-story."]].filter(([f, s]) => T[f].includes(s));
+      if (left.length) throw new Error("still present: " + JSON.stringify(left));
+      log.push("ok   no Story Images / RSVP section / RSVP links / collage image paths left");
+    }),
+  ] },
+
+  12: { title: "Our Family section: drop the 200vh scroll height that only existed for the removed collage", ops: [
+    // Same value the template already uses for this section on mobile (max-width 809.98px): height min-content.
+    rep("page", ".framer-l5my5 .framer-bgi981 { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: 200vh;",
+      ".framer-l5my5 .framer-bgi981 { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content;", 1),
+    rep("html", ".framer-l5my5 .framer-bgi981{height:200vh;", ".framer-l5my5 .framer-bgi981{height:min-content;", 1),
   ] },
 };
 
