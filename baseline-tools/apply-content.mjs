@@ -181,6 +181,9 @@ const DESC_NEW = "Dr. Maria & Matts invite you to the Holy Baptism of George on 
 const TITLE_NEW = "The Holy Baptism of George";
 const H4 = ['"h4":[', "]"], H2 = ['"h2":[', "]"], H5 = ['"h5":[', "]"], P = ['"p":[', "]"];
 const tick = (s) => "`" + s + "`";
+// Placeholder site URL (RFC 2606 reserved TLD, never a real site) until the production domain is known.
+const SITE_URL = "https://george-baptism.invalid/";
+const OG_ALT = "The Holy Baptism of George, Sunday, 3 January 2027, St. Thomas Church, Arunapuram, Pala";
 
 const STEPS = {
   1: { title: "Remove schedule items 3-7 and FAQ items 3-10", ops: [
@@ -427,6 +430,31 @@ const STEPS = {
       const left = [["page", "`Story Images`"], ["page", "className:`framer-1rywi6a`"], ["nav", "Q4VJ7vhbL"], ["nav", "framer-sp0s0o`,`hidden"], ["html", 'id="rsvp"'], ["html", 'id="images"'], ["html", 'id="rsvp-title"'], ["html", "framer-sp0s0o hidden-10vvk7w"], ["html", ">rsvp<"], ["html", "-story."]].filter(([f, s]) => T[f].includes(s));
       if (left.length) throw new Error("still present: " + JSON.stringify(left));
       log.push("ok   no Story Images / RSVP section / RSVP links / collage image paths left");
+    }),
+  ] },
+
+  13: { title: "Baptism favicon set and social sharing image metadata", ops: [
+    // Favicons (files at the site root, next to index.html).
+    rep("html", '<link href="assets/framerusercontent.com/images/SUT7D3JJSAketkSFAvOi4FMcPU.png" rel="icon" media="(prefers-color-scheme: light)">',
+      '<link rel="icon" href="favicon.ico" sizes="48x48">\n    <link rel="icon" href="favicon.svg" type="image/svg+xml">\n    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">\n    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">\n    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">', 1),
+    rx("html", /\r?\n[ \t]*<link href="assets\/framerusercontent\.com\/images\/NNtPEIURzOI3SVruHpQ5PeK8EGM\.png" rel="icon" media="\(prefers-color-scheme: dark\)">/, "", 1, null, "remove dark-mode C&O favicon link"),
+    // Open Graph / Twitter. SITE_URL placeholder (reserved .invalid TLD) until the production URL is known:
+    // run `node baseline-tools/branding/set-site-url.mjs https://<real-domain>/` before deploying.
+    rep("html", '<meta property="og:url" content="https://joyous-employee-115604.framer.app/">', `<meta property="og:url" content="${SITE_URL}">`, 1),
+    rep("html", '<meta property="og:image" content="https://framerusercontent.com/images/L8bBWuQRCKQjOMBi2shHI0faE.png">',
+      `<meta property="og:image" content="${SITE_URL}og-george-baptism.jpg">\n    <meta property="og:image:secure_url" content="${SITE_URL}og-george-baptism.jpg">\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="${OG_ALT}">`, 1),
+    rep("html", '<meta name="twitter:image" content="https://framerusercontent.com/images/L8bBWuQRCKQjOMBi2shHI0faE.png">',
+      `<meta name="twitter:image" content="${SITE_URL}og-george-baptism.jpg">\n    <meta name="twitter:image:alt" content="${OG_ALT}">`, 1),
+    // Copier URL-map entries that pointed at the template's share image and C&O favicons.
+    ...["/images/L8bBWuQRCKQjOMBi2shHI0faE.png", "/assets/L8bBWuQRCKQjOMBi2shHI0faE.png", "/images/SUT7D3JJSAketkSFAvOi4FMcPU.png", "/assets/SUT7D3JJSAketkSFAvOi4FMcPU.png", "/images/NNtPEIURzOI3SVruHpQ5PeK8EGM.png"]
+      .map((k) => rx("html", new RegExp(`"${k.replace(/[.\/]/g, (c) => "\\" + c)}":"[^"]*",`), "", 1, null, `remove map entry ${k}`)),
+    // Runtime site metadata (not read by the page, kept consistent).
+    rep("shared", "favicon:`https://framerusercontent.com/assets/SUT7D3JJSAketkSFAvOi4FMcPU.png`", "favicon:`" + SITE_URL + "favicon.svg`", 1),
+    rep("shared", "socialImage:`https://framerusercontent.com/assets/L8bBWuQRCKQjOMBi2shHI0faE.png`", "socialImage:`" + SITE_URL + "og-george-baptism.jpg`", 1),
+    custom("no template favicon / share-image references remain", (T, log) => {
+      const left = ["L8bBWuQRCKQjOMBi2shHI0faE", "SUT7D3JJSAketkSFAvOi4FMcPU", "NNtPEIURzOI3SVruHpQ5PeK8EGM", "content=\"https://joyous-employee"].flatMap((s) => ["html", "shared", "page", "nav"].filter((f) => T[f].includes(s)).map((f) => f + ":" + s));
+      if (left.length) throw new Error("still present: " + left.join(", "));
+      log.push("ok   no template favicon / share image / template URL references left");
     }),
   ] },
 
