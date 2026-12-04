@@ -183,7 +183,9 @@ const H4 = ['"h4":[', "]"], H2 = ['"h2":[', "]"], H5 = ['"h5":[', "]"], P = ['"p
 const tick = (s) => "`" + s + "`";
 // Placeholder site URL (RFC 2606 reserved TLD, never a real site) until the production domain is known.
 const SITE_URL = "https://george-baptism.invalid/";
-const PROD_URL = "https://georgebaptism.vercel.app/";
+const INVITE_OLD = "With grateful hearts, we invite you to celebrate the Holy Baptism of George";
+const INVITE_NEW = "With grateful hearts, we invite you to celebrate the Holy Mass and Baptism of George.";
+const PROD_URL ="https://georgebaptism.vercel.app/";
 const MAP_CHURCH = "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala";
 const MAP_RECEPTION = "https://www.google.com/maps/search/?api=1&query=Sunstar+Convention+Centre+Pala+Arunapuram+Kerala";
 const OG_ALT ="The Holy Baptism of George, Sunday, 3 January 2027, St. Thomas Church, Arunapuram, Pala";
@@ -478,6 +480,12 @@ const STEPS = {
       if (countOf(T.html, ">View on Map</a>") !== 2 || countOf(T.html, 'rel="noopener noreferrer">View on Map</a>') !== 2) throw new Error("expected 2 linked View on Map anchors in html");
       log.push("ok   placeholder gone; 2 View on Map links with href/target/rel in html and page");
     }),
+  ] },
+
+  15: { title: "Hero invitation heading: Holy Mass and Baptism", ops: [
+    rep("page", tick(INVITE_OLD), tick(INVITE_NEW), 1),
+    heading(INVITE_OLD, INVITE_NEW),
+    rep("search", J(INVITE_OLD), J(INVITE_NEW), 1),
   ] },
 
   12: { title: "Our Family section: drop the 200vh scroll height that only existed for the removed collage", ops: [
