@@ -1,0 +1,35 @@
+{
+  "desktop": [
+    {
+      "card": "Address",
+      "input": "mouse click",
+      "hitTest": true,
+      "openedNewTab": "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala",
+      "pageStayed": true
+    },
+    {
+      "card": "Address",
+      "input": "mouse click",
+      "hitTest": true,
+      "openedNewTab": "https://www.google.com/maps/search/?api=1&query=Sunstar+Convention+Centre+Pala+Arunapuram+Kerala",
+      "pageStayed": true
+    }
+  ],
+  "mobile": [
+    {
+      "card": "Address",
+      "input": "touch tap",
+      "hitTest": true,
+      "openedNewTab": "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala",
+      "pageStayed": true
+    },
+    {
+      "card": "Address",
+      "input": "touch tap",
+      "hitTest": true,
+      "openedNewTab": "https://www.google.com/maps/search/?api=1&query=Sunstar+Convention+Centre+Pala+Arunapuram+Kerala",
+      "pageStayed": true
+    }
+  ],
+  "consoleLogs": []
+}

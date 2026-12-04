@@ -86,17 +86,20 @@ for (const [name, w, h, mobile] of [["desktop", 1440, 1024, false], ["tablet", 1
     const closed = await ev(`(()=>{const e=${F}[${i}];return {h:Math.round(e.getBoundingClientRect().height),v:e.dataset.framerName}})()`);
     R.faq.push(`${pos.q} | ${pos.h} -> ${open.h} (${open.v}) -> ${closed.h} (${closed.v})`);
   }
-  // --- map buttons: real click must not navigate or open a window ---
+  // --- map buttons: a real mouse click must open the Google Maps URL in a new tab and leave this page in place (touch taps: baseline-tools/click-maps.mjs) ---
   await ev(`document.getElementById('ceremony').scrollIntoView()`); await sleep(1500);
   const maps = await ev(`[...document.querySelectorAll('a')].filter(a=>/View on Map/.test(a.textContent)&&a.getBoundingClientRect().width>0).map(a=>{a.scrollIntoView({block:'center'});const b=a.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2,href:a.getAttribute('href'),target:a.getAttribute('target'),cursor:getComputedStyle(a).cursor,w:Math.round(b.width),h:Math.round(b.height),color:getComputedStyle(a).color}})`);
   R.maps = [];
   for (const m of maps || []) {
-    const pos = await ev(`(()=>{const a=[...document.querySelectorAll('a')].filter(a=>/View on Map/.test(a.textContent)&&a.getBoundingClientRect().width>0)[${R.maps.length}];a.scrollIntoView({block:'center'});const b=a.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()`);
-    await sleep(500);
+    await ev(`(()=>{const a=[...document.querySelectorAll('a')].filter(a=>/View on Map/.test(a.textContent)&&a.getBoundingClientRect().width>0)[${R.maps.length}];a.scrollIntoView({block:'center'});return 1})()`);
+    await sleep(2500); // let the card's scroll-in animation settle before measuring
+    const pos = (await ev(`(()=>{const a=[...document.querySelectorAll('a')].filter(a=>/View on Map/.test(a.textContent)&&a.getBoundingClientRect().width>0)[${R.maps.length}];const b=a.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()`));
     const href0 = await ev("location.href"); const nav0 = navEvents; const lc = logs.length;
-    await click(pos.x, pos.y); await sleep(1500);
+    await click(pos.x, pos.y);
+    await sleep(1500);
+    const opened = logs.slice(lc).filter((l) => l.startsWith("WINDOW-OPEN")).map((l) => l.slice(12));
     await refocus();
-    R.maps.push({ ...m, x: undefined, y: undefined, navigated: navEvents > nav0 || (await ev("location.href")) !== href0, windowOpened: logs.slice(lc).some((l) => l.startsWith("WINDOW-OPEN")) });
+    R.maps.push({ ...m, x: undefined, y: undefined, navigated: navEvents > nav0 || (await ev("location.href")) !== href0, windowOpened: opened.length > 0, openedUrl: opened[0] ?? null });
   }
   // --- flowers: falling + catching by mouse, Enter, Space ---
   await ev("scrollTo(0,0)"); await sleep(1500);

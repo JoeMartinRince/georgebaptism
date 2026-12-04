@@ -183,7 +183,10 @@ const H4 = ['"h4":[', "]"], H2 = ['"h2":[', "]"], H5 = ['"h5":[', "]"], P = ['"p
 const tick = (s) => "`" + s + "`";
 // Placeholder site URL (RFC 2606 reserved TLD, never a real site) until the production domain is known.
 const SITE_URL = "https://george-baptism.invalid/";
-const OG_ALT = "The Holy Baptism of George, Sunday, 3 January 2027, St. Thomas Church, Arunapuram, Pala";
+const PROD_URL = "https://georgebaptism.vercel.app/";
+const MAP_CHURCH = "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala";
+const MAP_RECEPTION = "https://www.google.com/maps/search/?api=1&query=Sunstar+Convention+Centre+Pala+Arunapuram+Kerala";
+const OG_ALT ="The Holy Baptism of George, Sunday, 3 January 2027, St. Thomas Church, Arunapuram, Pala";
 
 const STEPS = {
   1: { title: "Remove schedule items 3-7 and FAQ items 3-10", ops: [
@@ -455,6 +458,25 @@ const STEPS = {
       const left = ["L8bBWuQRCKQjOMBi2shHI0faE", "SUT7D3JJSAketkSFAvOi4FMcPU", "NNtPEIURzOI3SVruHpQ5PeK8EGM", "content=\"https://joyous-employee"].flatMap((s) => ["html", "shared", "page", "nav"].filter((f) => T[f].includes(s)).map((f) => f + ":" + s));
       if (left.length) throw new Error("still present: " + left.join(", "));
       log.push("ok   no template favicon / share image / template URL references left");
+    }),
+  ] },
+
+  14: { title: "Production share URL and working View on Map links", ops: [
+    // Share metadata: the .invalid placeholder from step 13 -> the live Vercel URL (og:url, og:image, og:image:secure_url, twitter:image; runtime favicon/socialImage).
+    rep("html", SITE_URL, PROD_URL, 4),
+    rep("shared", SITE_URL, PROD_URL, 2),
+    // View on Map: give each Framer Link its Google Maps destination (step 6 had removed the template's href).
+    // Framer's Link renders an external href as href + target="_blank" + rel=relValues.join(" "), so the SSR HTML gets the same three attributes.
+    rep("page", "l(ie,{motionChild:!0,nodeId:`XJoam8ibS`,openInNewTab:!0,relValues:[],", "l(ie,{href:`" + MAP_CHURCH + "`,motionChild:!0,nodeId:`XJoam8ibS`,openInNewTab:!0,relValues:[`noopener`,`noreferrer`],", 1),
+    rep("page", "l(ie,{motionChild:!0,nodeId:`bbfnr7FDf`,openInNewTab:!0,relValues:[],", "l(ie,{href:`" + MAP_RECEPTION + "`,motionChild:!0,nodeId:`bbfnr7FDf`,openInNewTab:!0,relValues:[`noopener`,`noreferrer`],", 1),
+    rx("html", /(framer-5mnjvk"[^]*?)<a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea">View on Map<\/a>/,
+      (m, pre) => pre + `<a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea" href="${MAP_CHURCH.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer">View on Map</a>`, 1, null, "church card map link (SSR)"),
+    rx("html", /(framer-9g0t93"[^]*?)<a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea">View on Map<\/a>/,
+      (m, pre) => pre + `<a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea" href="${MAP_RECEPTION.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer">View on Map</a>`, 1, null, "reception card map link (SSR)"),
+    custom("no placeholder URL left; both map links set", (T, log) => {
+      if (["html", "shared"].some((f) => T[f].includes(SITE_URL))) throw new Error("placeholder URL still present");
+      if (countOf(T.html, ">View on Map</a>") !== 2 || countOf(T.html, 'rel="noopener noreferrer">View on Map</a>') !== 2) throw new Error("expected 2 linked View on Map anchors in html");
+      log.push("ok   placeholder gone; 2 View on Map links with href/target/rel in html and page");
     }),
   ] },
 
