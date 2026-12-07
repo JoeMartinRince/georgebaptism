@@ -187,7 +187,7 @@ const MSG_FINAL = MSG_NEW.replace("Dr. Maria & Matts", "Maria & Matts");
 const DESC_FINAL = DESC_NEW.replace("Dr. Maria & Matts", "Maria & Matts");
 const FAMILY_FINAL = "George is the beloved son of Maria & Matts, and the cherished grandson of Mrs. Elizabeth Jojo & Col. Jojo Mathews, Koipuram and Late Mrs. Mini Varghese & Dr. P. D. Varghese, Pananchikkal.";
 const CREDIT = "Best Complements from Joseph Koipuram";
-const INVITE_OLD ="With grateful hearts, we invite you to celebrate the Holy Baptism of George";
+const INVITE_OLD = "With grateful hearts, we invite you to celebrate the Holy Baptism of George";
 const INVITE_NEW = "With grateful hearts, we invite you to celebrate the Holy Mass and Baptism of George.";
 const PROD_URL ="https://georgebaptism.vercel.app/";
 const MAP_CHURCH = "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala";
