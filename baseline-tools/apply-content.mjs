@@ -183,7 +183,11 @@ const H4 = ['"h4":[', "]"], H2 = ['"h2":[', "]"], H5 = ['"h5":[', "]"], P = ['"p
 const tick = (s) => "`" + s + "`";
 // Placeholder site URL (RFC 2606 reserved TLD, never a real site) until the production domain is known.
 const SITE_URL = "https://george-baptism.invalid/";
-const INVITE_OLD = "With grateful hearts, we invite you to celebrate the Holy Baptism of George";
+const MSG_FINAL = MSG_NEW.replace("Dr. Maria & Matts", "Maria & Matts");
+const DESC_FINAL = DESC_NEW.replace("Dr. Maria & Matts", "Maria & Matts");
+const FAMILY_FINAL = "George is the beloved son of Maria & Matts, and the cherished grandson of Mrs. Elizabeth Jojo & Col. Jojo Mathews, Koipuram and Late Mrs. Mini Varghese & Dr. P. D. Varghese, Pananchikkal.";
+const CREDIT = "Best Complements from Joseph Koipuram";
+const INVITE_OLD ="With grateful hearts, we invite you to celebrate the Holy Baptism of George";
 const INVITE_NEW = "With grateful hearts, we invite you to celebrate the Holy Mass and Baptism of George.";
 const PROD_URL ="https://georgebaptism.vercel.app/";
 const MAP_CHURCH = "https://www.google.com/maps/search/?api=1&query=St.+Thomas+Syro-Malabar+Church+Arunapuram+Pala+Kerala";
@@ -486,6 +490,54 @@ const STEPS = {
     rep("page", tick(INVITE_OLD), tick(INVITE_NEW), 1),
     heading(INVITE_OLD, INVITE_NEW),
     rep("search", J(INVITE_OLD), J(INVITE_NEW), 1),
+  ] },
+
+  16: { title: "Final content corrections: Maria & Matts, grandparents' house names, Best Complements credit", ops: [
+    // 1. "Dr. Maria" -> "Maria" (whole sentences, so Dr. P. D. Varghese is untouched).
+    rep("page", tick(MSG_NEW), tick(MSG_FINAL), 1),
+    rep("html", ">" + escHtml(MSG_NEW) + "<", ">" + escHtml(MSG_FINAL) + "<", 1),
+    rep("search", J(MSG_NEW), J(MSG_FINAL), 1),
+    rep("html", `content="${escHtml(DESC_NEW)}"`, `content="${escHtml(DESC_FINAL)}"`, 3), // description, og:description, twitter:description
+    rep("shared", "description:`" + DESC_NEW + "`", "description:`" + DESC_FINAL + "`", 1),
+    rep("search", J(DESC_NEW), J(DESC_FINAL), 1),
+    // 1 + 2. Our Family sentence: Maria, plus house names after each grandfather.
+    rep("page", tick(FAMILY_NEW), tick(FAMILY_FINAL), 1),
+    rep("html", ">" + escHtml(FAMILY_NEW) + "<", ">" + escHtml(FAMILY_FINAL) + "<", 1),
+    rep("search", J(FAMILY_NEW), J(FAMILY_FINAL), 1),
+    // 3. Footer credit: one more line under the date, cloned from the date block (same preset, colour, appear effect),
+    //    with the address block's class (max-width 300px, balanced wrapping) and its own data-framer-name.
+    custom("footer credit after the date (page module)", (T, log) => {
+      const end = "children:`3 january, 2027`})}),className:`framer-wbl8pu`,\"data-framer-name\":`date`,fonts:[`Inter`],verticalAlignment:`top`,withExternalLayout:!0})})";
+      if (countOf(T.page, end) !== 1) throw new Error("date block end not found once");
+      const e = T.page.indexOf(end) + end.length;
+      const s = T.page.lastIndexOf("/*#__PURE__*/ l(A,{breakpoint:w,", T.page.indexOf(end));
+      const block = T.page.slice(s, e);
+      if (!block.startsWith("/*#__PURE__*/ l(A,{breakpoint:w,overrides:{tcfpqura_:{__framer__threshold:1},XxbHIhLz6:{__framer__threshold:1}},children:/*#__PURE__*/ l(U,{__framer__animate:{transition:Rr}")) throw new Error("unexpected date block start");
+      const clone = block.replace("children:`3 january, 2027`", "children:`" + CREDIT + "`").replace("className:`framer-wbl8pu`,\"data-framer-name\":`date`", "className:`framer-1ib0qp9`,\"data-framer-name\":`credit`");
+      if (!T.page.slice(e).startsWith("]")) throw new Error("date block is not the last child");
+      T.page = T.page.slice(0, e) + "," + clone + T.page.slice(e);
+      log.push(`ok   page   footer credit block inserted (${clone.length} chars)`);
+    }),
+    custom("footer credit after the date (html)", (T, log) => {
+      // Each breakpoint-override block (l(A,{breakpoint:w,...})) is server-rendered inside its own <div class="ssr-variant">,
+      // so the credit gets its own wrapper after the date's wrapper (inside it would be a hydration mismatch).
+      const re = /(<div class="ssr-variant"><div class="framer-wbl8pu" data-framer-name="date" data-framer-component-type="RichTextContainer" style="([^"]*)">(<p [^>]*>)3 january, 2027<\/p><\/div><\/div>)/g;
+      const m = [...T.html.matchAll(re)];
+      if (m.length !== 1) throw new Error(`date block found ${m.length}x in html`);
+      const [all, , style, p] = m[0];
+      const add = `<div class="ssr-variant"><div class="framer-1ib0qp9" data-framer-name="credit" data-framer-component-type="RichTextContainer" style="${style}">${p}${escHtml(CREDIT)}</p></div></div>`;
+      T.html = T.html.replace(all, all + add);
+      log.push("ok   html   footer credit (own ssr-variant wrapper) inserted after the date");
+    }),
+    rep("search", J("3 january, 2027") + ",", J("3 january, 2027") + "," + J(CREDIT) + ",", 1),
+    custom("final content checks", (T, log) => {
+      const bad = ["html", "page", "search", "shared"].filter((f) => T[f].includes("Dr. Maria"));
+      if (bad.length) throw new Error("Dr. Maria still in " + bad.join(","));
+      for (const [f, n] of [["html", 1], ["page", 1], ["search", 1]]) {
+        if (countOf(T[f], "Dr. P. D. Varghese, Pananchikkal") !== n || countOf(T[f], "Col. Jojo Mathews, Koipuram") !== n || countOf(T[f], CREDIT) !== n) throw new Error("expected text count mismatch in " + f);
+      }
+      log.push("ok   no 'Dr. Maria' left; Koipuram, Pananchikkal (Dr. kept) and the credit appear once in html/page/search");
+    }),
   ] },
 
   12: { title: "Our Family section: drop the 200vh scroll height that only existed for the removed collage", ops: [
